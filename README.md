@@ -1,13 +1,13 @@
-# LIGHT-Zenith ⚡
+# LIGHT-Zenith ⚡ (Apex & OMNI Core Edition)
 
-> **The Ultimate Non-Root Optimization & Plugin Engine** inspired by VOID ADB and MT Manager architecture. Built for high performance, thermal control, and advanced Shizuku/AxManager toolsets.
+> **The Ultimate Non-Root Optimization & Plugin Engine** designed exclusively for the LIGHT Ecosystem. Built for extreme gaming performance, advanced thermal protection, and seamless Shizuku/AxManager toolsets.
 
 ---
 
 ## 🎨 Theme & UI Architecture
-* **Color Palette (Merge MT Manager & VOID):** 
+* **Color Palette (MT Manager Hybrid Dark):** 
   - Primary Base: `#1E1E2E` (Deep Dark Theme)
-  - Accent / Glow: `#7C3AED` (Void Purple) & `#10B981` (Emerald Status)
+  - Accent / Glow: `#7C3AED` (Zenith Purple) & `#10B981` (Emerald Status)
   - Card & Surfaces: `#252538` with Subtle Glassmorphism borders (`#3F3F50`)
 * **Icons & Assets:** Native Android system icon style merged with high-contrast Material icons.
 
@@ -15,42 +15,42 @@
 
 ## 🚀 Core Features (160+ Functions)
 
-### 🎮 1. Gaming & Performance (`Jogo`)
-- **Game Mode & Match Hz:** Automatic high refresh rate locking per game profile.
+### 🎮 1. Gaming & Performance (`Zenith Game Mode`)
+- **Game Booster & Match Hz:** Automatic high refresh rate locking per game profile.
 - **Resolution & FPS Scaler:** Custom display scaling without modifying DPI permanently.
 - **Graphic Path & ANGLE Driver:** Optimized Vulkan/OpenGL/ANGLE pipeline selection.
-- **Thermal Shield:** Proactive thermal load reduction before throttling hits.
+- **Zenith Thermal Shield:** Proactive thermal load reduction before throttling hits.
 - **RAM Squeezer:** Deep memory flushing prior to match launch.
 - **Stutter & Lag Detector:** Real-time frame-drop anticipation.
-- **Void Fluidity:** Advanced frame generation (Off/Auto/Light) for Android 14+.
+- **Zenith Fluidity:** Advanced frame generation (Off/Auto/Light) for Android 14+.
 - **Game Vision 2.0:** 6 display presets (Balanced, Competitive, Vivid, Dark Vision, Cool Battery, True Color).
-- **FPS Overlay (Balão VOID):** Floating purple bubble with real-time FPS, Hz, temp, RAM, and ping monitor.
+- **FPS Overlay (Zenith HUD):** Floating crystal bubble with real-time FPS, Hz, temp, RAM, and ping monitor.
 
-### 🧠 2. AI & Void Engine (`Motor & IA`)
-- **Void Engine:** 5-second polling loop monitoring temperature, battery, FPS, and RAM to prevent performance drops.
-- **Void AI:** On-device machine learning predicting thermal spikes and frame drops 30 seconds prior.
-- **Touch AI:** Dynamic touch sensitivity calibration.
+### 🧠 2. AI & Neural Engine (`Zenith AI Core`)
+- **Neural Polling:** 5-second polling loop monitoring temperature, battery, FPS, and RAM.
+- **Predictive AI:** On-device machine learning predicting thermal spikes and frame drops 30 seconds prior.
+- **Touch Calibration AI:** Dynamic touch sensitivity calibration.
 
-### 📱 3. System Optimization (`Sistema`)
-- **Light Android:** Optimized Doze, background task limits, and system audio.
+### 📱 3. System Optimization (`Light System Suite`)
+- **Optimized Doze:** Lightweight background task limits and system audio tuning.
 - **Adaptive Hz:** High refresh rate on interaction, low on idle.
 - **Process Freezer:** Freeze background apps during gaming sessions.
 - **Google & WebView Slimmer:** Reduce background resource usage.
 
-### 🌐 4. Network & Connectivity (`Rede`)
+### 🌐 4. Network & Connectivity (`Zenith Net-Matrix`)
 - **Match Network:** Wi-Fi 5/6 GHz priority and ping/packet-loss stabilization.
-- **No Internet in Game:** Local zero-routing VPN firewall blocking unwanted background telemetry per app.
+- **Zero-Telemetry Firewall:** Local zero-routing firewall blocking unwanted background traffic per app.
 - **Bluetooth No-Lag:** Low-latency audio codec optimizer.
 
 ---
 
 ## 🔌 Plugins & Gelo Modules Support
-LIGHT-Zenith supports dynamic loading of AxManager plugins and Magisk/KernelSU modules:
-1. **FROST GUARD v3.3.1** — Smart rootless thermal control & graphs.
-2. **VOID GPU Engine v2.3.3** — Non-root GPU optimizer & scheduler.
+LIGHT-Zenith natively supports dynamic loading of AxManager plugins and KernelSU/Magisk modules:
+1. **Frost Guard v3.3.1** — Smart rootless thermal control & graphs.
+2. **Zenith GPU Engine v2.3.3** — Non-root GPU optimizer & scheduler.
 3. **Android Resource Flow v7.0.0** — Universal fluidity & ADB optimizer.
-4. **APO Performance v3.3** — Safe system package manager (Debloater) with whitelist protection.
-5. **VOID Battery & RAM Plugins** — Background efficiency modules.
+4. **Apex Performance v3.3** — Safe system package manager (Debloater) with whitelist protection.
+5. **Zenith Battery & RAM Plugins** — Background efficiency modules.
 
 ---
 
