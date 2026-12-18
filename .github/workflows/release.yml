@@ -24,21 +24,25 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Generate Release Keystore
+      - name: Decode release keystore from secret (base64)
+        env:
+          RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
         run: |
-          keytool -genkeypair -v \
-            -keystore release-keystore.jks \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000 \
-            -dname "CN=LIGHTKRUSHER, O=LIGHT Ecosystem, OU=LIGHT-Zenith" \
-            -storepass zenith_release \
-            -keypass zenith_release \
-            -alias zenith
-          cp release-keystore.jks app/build/release-keystore.jks
+          printf '%s' "$RELEASE_KEYSTORE" | base64 -d > "$RUNNER_TEMP/release-keystore.jks"
+          echo "Keystore release didekode ke $RUNNER_TEMP/release-keystore.jks"
 
       - name: Build Release APK
-        run: ./gradlew assembleRelease
+        env:
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          ./gradlew assembleRelease \
+            -PRELEASE_KEYSTORE="$RUNNER_TEMP/release-keystore.jks" \
+            -PRELEASE_KEYSTORE_PASSWORD="$RELEASE_KEYSTORE_PASSWORD" \
+            -PRELEASE_KEY_ALIAS="$RELEASE_KEY_ALIAS" \
+            -PRELEASE_KEY_PASSWORD="$RELEASE_KEY_PASSWORD" \
+            --no-daemon --stacktrace
 
       - name: Create Release & Upload APK
         uses: softprops/action-gh-release@v2
