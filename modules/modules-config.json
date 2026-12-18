@@ -1,0 +1,31 @@
+{
+  "repository": "LIGHT-Zenith",
+  "version": "1.0.0",
+  "supported_frameworks": ["Shizuku", "AxManager", "KernelSU", "Magisk"],
+  "modules": [
+    {
+      "name": "FROST GUARD",
+      "version": "3.3.1",
+      "type": "thermal-control",
+      "description": "Smart rootless thermal control with Aurora Frost interface and thermal graphs."
+    },
+    {
+      "name": "VOID GPU Engine",
+      "version": "2.3.3",
+      "type": "gpu-optimizer",
+      "description": "Smart rootless gaming performance module without altering display resolution."
+    },
+    {
+      "name": "Android Resource Flow",
+      "version": "7.0.0",
+      "type": "fluidity-optimizer",
+      "description": "Universal fluidity and ADB optimization module for speed and battery life."
+    },
+    {
+      "name": "APO Performance",
+      "version": "3.3",
+      "type": "system-debloater",
+      "description": "Advanced system package manager with built-in whitelist protection."
+    }
+  ]
+}
