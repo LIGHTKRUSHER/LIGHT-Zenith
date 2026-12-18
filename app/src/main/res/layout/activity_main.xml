@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/zenith_bg_primary">
+
+    <!-- Header Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="@color/zenith_bg_secondary"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LIGHT ZENITH ⚡"
+            android:textColor="@color/zenith_accent_purple"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnActivate"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="@string/btn_activate"
+            android:textColor="@color/zenith_text_primary"
+            android:backgroundTint="@color/zenith_accent_emerald"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Main Content Area / Custom Layout Tabs -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Status Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/zenith_surface"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Engine Status: ONLINE"
+                    android:textColor="@color/zenith_accent_emerald"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Shizuku / AxManager: Connected"
+                    android:textColor="@color/zenith_text_secondary"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <!-- Feature Grid / Custom Layout -->
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:alignmentMode="alignMargins"
+                android:columnOrderPreserved="false">
+
+                <!-- Card 1: Jogo & FPS -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="100dp"
+                    android:layout_columnWeight="1"
+                    android:background="@color/zenith_surface"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:layout_margin="6dp">
+                    <TextView android:text="🎮 Jogo & FPS" android:textColor="@color/zenith_text_primary" android:textStyle="bold"/>
+                    <TextView android:text="Thermal Shield & FPS Lock" android:textColor="@color/zenith_text_secondary" android:textSize="10sp" android:layout_marginTop="4dp"/>
+                </LinearLayout>
+
+                <!-- Card 2: AxManager Plugins -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="100dp"
+                    android:layout_columnWeight="1"
+                    android:background="@color/zenith_surface"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:layout_margin="6dp">
+                    <TextView android:text="🔌 Gelo Plugins" android:textColor="@color/zenith_text_primary" android:textStyle="bold"/>
+                    <TextView android:text="Frost Guard & GPU Engine" android:textColor="@color/zenith_text_secondary" android:textSize="10sp" android:layout_marginTop="4dp"/>
+                </LinearLayout>
+
+            </GridLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

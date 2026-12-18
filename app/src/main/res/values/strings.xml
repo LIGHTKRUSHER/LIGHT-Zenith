@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LIGHT Zenith</string>
+    <string name="btn_activate">ZENITH ACTIVATE</string>
+    <string name="tab_home">Início</string>
+    <string name="tab_game">Jogo</string>
+    <string name="tab_system">Sistema</string>
+    <string name="tab_network">Rede</string>
+    <string name="tab_tools">Ferramentas</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LIGHT-Zenith Custom Palette (Merged MT Manager Dark + Zenith Violet & Emerald) -->
+    <color name="zenith_bg_primary">#12121A</color>
+    <color name="zenith_bg_secondary">#1E1E2E</color>
+    <color name="zenith_surface">#252538</color>
+    <color name="zenith_accent_purple">#8B5CF6</color>
+    <color name="zenith_accent_emerald">#10B981</color>
+    <color name="zenith_text_primary">#F3F4F6</color>
+    <color name="zenith_text_secondary">#9CA3AF</color>
+    <color name="zenith_border">#3F3F50</color>
+</resources>
