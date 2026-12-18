@@ -21,10 +21,13 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Validate XML Resources
         run: |
           echo "Validating layout and values XML files..."
+          shopt -s globstar nullglob
           for file in app/src/main/res/**/*.xml; do
             python3 -c "import xml.etree.ElementTree as ET; ET.parse('$file')" && echo "OK: $file"
           done

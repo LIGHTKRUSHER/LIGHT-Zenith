@@ -23,12 +23,15 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Decode release keystore from secret (base64)
         env:
           RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
         run: |
           printf '%s' "$RELEASE_KEYSTORE" | base64 -d > "$RUNNER_TEMP/release-keystore.jks"
+          test -s "$RUNNER_TEMP/release-keystore.jks" || { echo "::error::Secret RELEASE_KEYSTORE kosong atau bukan base64 yang valid"; exit 1; }
           echo "Keystore release didekode ke $RUNNER_TEMP/release-keystore.jks"
 
       - name: Build Release APK
@@ -37,6 +40,9 @@ jobs:
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
+          : "${RELEASE_KEYSTORE_PASSWORD:?Secret RELEASE_KEYSTORE_PASSWORD belum diset}"
+          : "${RELEASE_KEY_ALIAS:?Secret RELEASE_KEY_ALIAS belum diset}"
+          : "${RELEASE_KEY_PASSWORD:?Secret RELEASE_KEY_PASSWORD belum diset}"
           ./gradlew assembleRelease \
             -PRELEASE_KEYSTORE="$RUNNER_TEMP/release-keystore.jks" \
             -PRELEASE_KEYSTORE_PASSWORD="$RELEASE_KEYSTORE_PASSWORD" \

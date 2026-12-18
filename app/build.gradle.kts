@@ -15,19 +15,18 @@ android {
         versionName = "1.0.0"
     }
 
+    val releaseKeystoreFile = project.findProperty("RELEASE_KEYSTORE")
+        ?.toString()
+        ?.let { project.file(it) }
+        ?.takeIf { it.exists() }
+
     signingConfigs {
-        create("debug") {
-            enableV1Signing = true
-            enableV2Signing = true
-            enableV3Signing = true
-        }
-        create("release") {
-            // In CI, keystore is auto-generated. See .github/workflows/release.yml
-            val storeFile = project.file(project.findProperty("RELEASE_KEYSTORE")?.toString() ?: "${project.buildDir}/release-keystore.jks")
-            storePassword = project.findProperty("RELEASE_KEYSTORE_PASSWORD")?.toString() ?: "zenith_release"
-            keyAlias = project.findProperty("RELEASE_KEY_ALIAS")?.toString() ?: "zenith"
-            keyPassword = project.findProperty("RELEASE_KEY_PASSWORD")?.toString() ?: "zenith_release"
-            if (storeFile.exists()) {
+        if (releaseKeystoreFile != null) {
+            create("release") {
+                storeFile = releaseKeystoreFile
+                storePassword = project.findProperty("RELEASE_KEYSTORE_PASSWORD")?.toString() ?: ""
+                keyAlias = project.findProperty("RELEASE_KEY_ALIAS")?.toString() ?: ""
+                keyPassword = project.findProperty("RELEASE_KEY_PASSWORD")?.toString() ?: ""
                 enableV1Signing = true
                 enableV2Signing = true
                 enableV3Signing = true
@@ -37,13 +36,12 @@ android {
 
     buildTypes {
         debug {
+            // Uses the default Android debug keystore (~/.android/debug.keystore)
             signingConfig = signingConfigs.getByName("debug")
         }
         release {
             isMinifyEnabled = false
-            if (project.file("${project.buildDir}/release-keystore.jks").exists() ||
-                project.findProperty("RELEASE_KEYSTORE") != null
-            ) {
+            if (releaseKeystoreFile != null) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }

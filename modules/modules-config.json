@@ -10,7 +10,7 @@
       "description": "Smart rootless thermal control with Aurora Frost interface and thermal graphs."
     },
     {
-      "name": "VOID GPU Engine",
+      "name": "Zenith GPU Engine",
       "version": "2.3.3",
       "type": "gpu-optimizer",
       "description": "Smart rootless gaming performance module without altering display resolution."
