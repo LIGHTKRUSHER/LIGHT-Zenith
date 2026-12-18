@@ -1,31 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <group
-        android:translateX="54"
-        android:translateY="54">
-        <!-- Outer glow ring -->
-        <group android:rotation="45">
-            <path
-                android:pathData="M-30,-30 L30,-30 L30,30 L-30,30 Z"
-                android:fillColor="#7C3AED"
-                android:strokeWidth="2"
-                android:strokeColor="#10B981"/>
-        </group>
-        <!-- Core orb -->
+<resources>
+    <vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="108dp"
+        android:height="108dp"
+        android:viewportWidth="108"
+        android:viewportHeight="108">
         <path
-            android:pathData="M0,0 m-22,0 a22,22 0 1,1 44,0 a22,22 0 1,1 -44,0"
-            android:fillColor="#8B5CF6"/>
-        <!-- Core highlight -->
+            android:pathData="M0,0h108v108h-108z"
+            android:fillColor="#07060F" />
         <path
-            android:pathData="M-12,-8 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0"
-            android:fillColor="#C084FC"/>
-        <!-- Zenith bolt -->
+            android:pathData="M54,10 L90,30 L90,74 L54,98 L18,74 L18,30 Z"
+            android:fillColor="#12101F"
+            android:strokeColor="#A855F7"
+            android:strokeWidth="2.5" />
         <path
-            android:pathData="M-4,6 L4,-6 L-2,-6 L2,6 L-4,6 Z"
-            android:fillColor="#F3F4F6"/>
-    </group>
-</vector>
+            android:pathData="M54,24 L80,38 L80,66 L54,84 L28,66 L28,38 Z"
+            android:fillColor="#17142A"
+            android:strokeColor="#C084FC"
+            android:strokeWidth="1.5" />
+        <path
+            android:pathData="M58,32 L40,58 L52,58 L48,78 L70,50 L57,50 Z"
+            android:fillColor="#A855F7" />
+        <path
+            android:pathData="M58,32 L40,58 L52,58 L48,78 L70,50 L57,50 Z"
+            android:fillColor="#C084FC"
+            android:fillAlpha="0.55" />
+    </vector>
+</resources>

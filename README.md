@@ -1,69 +1,48 @@
-# LIGHT-Zenith ⚡ (Apex & OMNI Core Edition)
+# LIGHT-Zenith ⚡ — VANTA Edition (v2.0.0)
 
-> **The Ultimate Non-Root Optimization & Plugin Engine** designed exclusively for the LIGHT Ecosystem. Built for extreme gaming performance, advanced thermal protection, and seamless Shizuku/AxManager toolsets.
-
----
-
-## 🎨 Theme & UI Architecture
-* **Color Palette (MT Manager Hybrid Dark):** 
-  - Primary Base: `#1E1E2E` (Deep Dark Theme)
-  - Accent / Glow: `#7C3AED` (Zenith Purple) & `#10B981` (Emerald Status)
-  - Card & Surfaces: `#252538` with Subtle Glassmorphism borders (`#3F3F50`)
-* **Icons & Assets:** Native Android system icon style merged with high-contrast Material icons.
+> **Non-root optimization, HUD & tools dashboard** untuk ekosistem LIGHT. Tampilan neon-purple **VANTA**, 194 fitur dalam 9 grup, 24 tools, dan dukungan **9 bahasa** dengan jembatan **Shizuku**.
 
 ---
 
-## 🚀 Core Features (160+ Functions)
+## 🎨 VANTA UI
+Terinspirasi dari dashboard neon purple dark mode:
 
-### 🎮 1. Gaming & Performance (`Zenith Game Mode`)
-- **Game Booster & Match Hz:** Automatic high refresh rate locking per game profile.
-- **Resolution & FPS Scaler:** Custom display scaling without modifying DPI permanently.
-- **Graphic Path & ANGLE Driver:** Optimized Vulkan/OpenGL/ANGLE pipeline selection.
-- **Zenith Thermal Shield:** Proactive thermal load reduction before throttling hits.
-- **RAM Squeezer:** Deep memory flushing prior to match launch.
-- **Stutter & Lag Detector:** Real-time frame-drop anticipation.
-- **Zenith Fluidity:** Advanced frame generation (Off/Auto/Light) for Android 14+.
-- **Game Vision 2.0:** 6 display presets (Balanced, Competitive, Vivid, Dark Vision, Cool Battery, True Color).
-- **FPS Overlay (Zenith HUD):** Floating crystal bubble with real-time FPS, Hz, temp, RAM, and ping monitor.
+| Peran | Warna |
+| --- | --- |
+| Background | `#07060F` → `#0D0A1F` |
+| Surface / Card | `#12101F`, `#17142A`, `#1E1935` |
+| Border | `#2A2145`, glow `#5B3FA8` |
+| Primary neon | `#A855F7` / `#C084FC`, gradien `#8B5CF6` → `#6D28D9` |
+| Status | Emerald `#10B981`, Cyan `#22D3EE`, Amber `#F59E0B`, Red `#EF4444` |
+| Teks | `#F5F3FF` / `#A8A3C2` / `#6E6890` |
 
-### 🧠 2. AI & Neural Engine (`Zenith AI Core`)
-- **Neural Polling:** 5-second polling loop monitoring temperature, battery, FPS, and RAM.
-- **Predictive AI:** On-device machine learning predicting thermal spikes and frame drops 30 seconds prior.
-- **Touch Calibration AI:** Dynamic touch sensitivity calibration.
+- Header dengan pill status Shizuku, kartu profil, kartu fitur dengan jarak lega (padding 16dp, spacing antar kartu 14dp), toggle pill neon.
+- Bottom navigation: **Beranda**, **Fitur**, **Tools**, **Setelan**.
+- Layout mendukung RTL (Arab) dan edge-to-edge insets.
 
-### 📱 3. System Optimization (`Light System Suite`)
-- **Optimized Doze:** Lightweight background task limits and system audio tuning.
-- **Adaptive Hz:** High refresh rate on interaction, low on idle.
-- **Process Freezer:** Freeze background apps during gaming sessions.
-- **Google & WebView Slimmer:** Reduce background resource usage.
+## 🌍 Bahasa (9 + System)
+English, Bahasa Indonesia, Português, Español, Русский, 中文, Tiếng Việt, Türkçe, العربية — seluruh UI dan katalog 194 fitur + 24 tools diterjemahkan. Pilih di **Setelan → Bahasa**.
 
-### 🌐 4. Network & Connectivity (`Zenith Net-Matrix`)
-- **Match Network:** Wi-Fi 5/6 GHz priority and ping/packet-loss stabilization.
-- **Zero-Telemetry Firewall:** Local zero-routing firewall blocking unwanted background traffic per app.
-- **Bluetooth No-Lag:** Low-latency audio codec optimizer.
-
----
-
-## 🔌 Plugins & Gelo Modules Support
-LIGHT-Zenith natively supports dynamic loading of AxManager plugins and KernelSU/Magisk modules:
-1. **Frost Guard v3.3.1** — Smart rootless thermal control & graphs.
-2. **Zenith GPU Engine v2.3.3** — Non-root GPU optimizer & scheduler.
-3. **Android Resource Flow v7.0.0** — Universal fluidity & ADB optimizer.
-4. **Apex Performance v3.3** — Safe system package manager (Debloater) with whitelist protection.
-
----
+## 🚀 Fitur
+- **Katalog 194 fungsi** dalam 9 grup (Game, Performa, Memori, Jaringan, Google, Layar & Suara, Baterai, Sistem, Lainnya) — dari engine VOID ADB, branding & versi LIGHT-Zenith.
+- **4 profil performa:** Extreme, Balanced, Battery Saver, Custom.
+- **Master engine switch** + pencatatan aktivitas (Activity Log).
+- **Shizuku bridge:** minta izin, eksekusi perintah ADB-shell via Shizuku tanpa root. Perintah aman yang diterapkan langsung: skala animasi, blur, pembersihan cache, `am kill-all`, dan suara sistem; toggle lain tersimpan di profil dan siap diterapkan saat engine aktif.
+- **HUD melayang:** suhu baterai, persen cas, refresh rate layar, RAM bebas, dan jam; bisa digeser (butuh izin overlay).
+- **Touch Test:** ukur report rate sentuhan (Hz) dan jumlah sentuhan dengan visual titik neon.
+- **Cek panas & laporan perangkat:** model, Android, core CPU, RAM bebas, suhu baterai.
+- **Tools lain:** Activity Log, Emergency Restore, uninstall bersih, panduan awal, tentang aplikasi, plugin/modul/skrip/editor (info & status).
 
 ## 📥 Download & Build
-- **Signed APK:** unduh dari [GitHub Releases](https://github.com/LIGHTKRUSHER/LIGHT-Zenith/releases).
-- **Build lokal (debug):** `./gradlew assembleDebug` (butuh JDK 17 + Android SDK 35).
-- **Build release bertanda tangan:** otomatis lewat workflow `.github/workflows/release.yml` saat tag `v*` di-push.
+- **Signed APK:** [GitHub Releases](https://github.com/LIGHTKRUSHER/LIGHT-Zenith/releases).
+- **Debug build:** `./gradlew assembleDebug` (butuh JDK 17 + Android SDK 35).
+- **Release bertanda tangan:** otomatis lewat `.github/workflows/release.yml` saat tag `v*` di-push.
 
----
-
-## 📦 Repository Structure
-- `app/` — Source aplikasi Android (Kotlin, layout, drawable, values).
-- `docs/` — Full technical documentation & specs.
-- `modules/` — Configuration templates for AxManager & Shizuku plugins.
-- `.github/workflows/` — CI build & signed release pipeline.
+## 📦 Struktur
+- `app/src/main/java/com/lightkrusher/zenith/` — `MainActivity`, `Catalog`, `Prefs`, `Ui`, `Widgets`, `LocaleHelper`, `Shell`/`Engine`, `HudService`, `TouchTestActivity`.
+- `app/src/main/assets/catalog.json` — katalog 194 fitur + 24 tools + 9 grup dalam 9 bahasa.
+- `app/src/main/res/values*/` — string 9 bahasa, palet warna & tema VANTA.
+- `modules/` — template konfigurasi modul.
+- `.github/workflows/` — CI build & release pipeline.
 
 © 2026 LIGHTKRUSHER / LIGHT-Zenith. All rights reserved.

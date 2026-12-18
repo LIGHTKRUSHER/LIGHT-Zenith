@@ -1,0 +1,75 @@
+package com.lightkrusher.zenith
+
+import android.content.Context
+import org.json.JSONArray
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+class Prefs(context: Context) {
+    private val sp = context.applicationContext.getSharedPreferences("zenith_prefs", Context.MODE_PRIVATE)
+
+    var master: Boolean
+        get() = sp.getBoolean("master", false)
+        set(value) = sp.edit().putBoolean("master", value).apply()
+
+    var profile: String
+        get() = sp.getString("profile", "custom") ?: "custom"
+        set(value) = sp.edit().putString("profile", value).apply()
+
+    var language: String
+        get() = sp.getString("language", "system") ?: "system"
+        set(value) = sp.edit().putString("language", value).apply()
+
+    var hudRunning: Boolean
+        get() = sp.getBoolean("hud_running", false)
+        set(value) = sp.edit().putBoolean("hud_running", value).apply()
+
+    fun enabled(): MutableSet<String> = sp.getStringSet("enabled", emptySet())!!.toMutableSet()
+
+    fun setEnabled(keys: Set<String>) {
+        sp.edit().putStringSet("enabled", keys.toSet()).apply()
+    }
+
+    fun isEnabled(key: String): Boolean = key in enabled()
+
+    fun setFeature(key: String, on: Boolean) {
+        val set = enabled()
+        if (on) set.add(key) else set.remove(key)
+        setEnabled(set)
+    }
+
+    fun toggle(key: String): Boolean {
+        val on = !isEnabled(key)
+        setFeature(key, on)
+        return on
+    }
+
+    fun activeCount(): Int = enabled().size
+
+    fun log(message: String) {
+        val arr = JSONArray(sp.getString("log", "[]"))
+        val stamp = SimpleDateFormat("HH:mm:ss", Locale.US).format(Date())
+        arr.put("$stamp  $message")
+        val trimmed = JSONArray()
+        val start = if (arr.length() > 80) arr.length() - 80 else 0
+        for (i in start until arr.length()) trimmed.put(arr.getString(i))
+        sp.edit().putString("log", trimmed.toString()).apply()
+    }
+
+    fun logs(): List<String> {
+        val arr = JSONArray(sp.getString("log", "[]"))
+        val out = ArrayList<String>(arr.length())
+        for (i in 0 until arr.length()) out.add(arr.getString(i))
+        return out
+    }
+
+    fun resetAll() {
+        sp.edit()
+            .remove("enabled")
+            .remove("log")
+            .putBoolean("master", false)
+            .putString("profile", "custom")
+            .apply()
+    }
+}

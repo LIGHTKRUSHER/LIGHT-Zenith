@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Zenith.VANTA" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/zenith_accent_purple</item>
+        <item name="colorPrimaryDark">@color/zenith_bg_primary</item>
+        <item name="colorAccent">@color/zenith_accent_purple</item>
+        <item name="android:windowBackground">@color/zenith_bg_primary</item>
+        <item name="android:statusBarColor">@color/zenith_bg_primary</item>
+        <item name="android:navigationBarColor">@color/zenith_bg_secondary</item>
+        <item name="android:textColorPrimary">@color/zenith_text_primary</item>
+        <item name="android:textColorSecondary">@color/zenith_text_secondary</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorControlActivated">@color/zenith_accent_purple</item>
+    </style>
+</resources>
