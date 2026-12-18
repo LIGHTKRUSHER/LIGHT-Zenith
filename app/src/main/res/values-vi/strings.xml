@@ -64,7 +64,7 @@
     <string name="log_empty">Chưa có hoạt động nào.</string>
     <string name="emergency_title">Khôi phục khẩn cấp</string>
     <string name="emergency_desc">Tắt mọi thứ và khôi phục mặc định.</string>
-    <string name="guide_body">1. Kết nối Shizuku hoặc AxManager. 2. Chọn trò chơi của bạn. 3. Chọn cấu hình và kích hoạt ZENITH.</string>
+    <string name="guide_body">1. Kết nối Shizuku. 2. Chọn trò chơi của bạn. 3. Chọn cấu hình và kích hoạt ZENITH.</string>
     <string name="device_temp">Nhiệt độ pin</string>
     <string name="device_ram">RAM có sẵn</string>
     <string name="device_cpu">lõi CPU</string>

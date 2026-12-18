@@ -64,7 +64,7 @@
     <string name="log_empty">Belum ada aktivitas.</string>
     <string name="emergency_title">Pemulihan Darurat</string>
     <string name="emergency_desc">Matikan semuanya dan kembalikan ke default.</string>
-    <string name="guide_body">1. Hubungkan Shizuku atau AxManager. 2. Pilih permainan Anda. 3. Pilih profil dan aktifkan ZENITH.</string>
+    <string name="guide_body">1. Hubungkan Shizuku. 2. Pilih game Anda. 3. Pilih profil dan aktifkan ZENITH.</string>
     <string name="device_temp">Suhu baterai</string>
     <string name="device_ram">RAM yang tersedia</string>
     <string name="device_cpu">inti CPU</string>

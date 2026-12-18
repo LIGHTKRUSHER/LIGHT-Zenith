@@ -64,7 +64,7 @@
     <string name="log_empty">لا يوجد نشاط بعد.</string>
     <string name="emergency_title">استعادة الطوارئ</string>
     <string name="emergency_desc">قم بإيقاف تشغيل كل شيء واستعادة الإعدادات الافتراضية.</string>
-    <string name="guide_body">1. قم بتوصيل Shizuku أو AxManager. 2. اختر ألعابك. 3. حدد ملف تعريف وقم بتنشيط ZENITH.</string>
+    <string name="guide_body">1. قم بتوصيل Shizuku. 2. اختر ألعابك. 3. حدد ملف تعريف وقم بتنشيط ZENITH.</string>
     <string name="device_temp">درجة حرارة البطارية</string>
     <string name="device_ram">ذاكرة الوصول العشوائي المتاحة</string>
     <string name="device_cpu">نوى وحدة المعالجة المركزية</string>

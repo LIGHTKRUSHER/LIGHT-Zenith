@@ -12,7 +12,7 @@
     <string name="status_standby">Motor beklemede</string>
     <string name="status_shizuku_ready">Shizuku bağlandı</string>
     <string name="status_shizuku_off">Shizuku bağlı değil</string>
-    <string name="status_shizuku_grant">Shizuku'ya izin vermek için dokunun</string>
+    <string name="status_shizuku_grant">Shizuku\'ya izin vermek için dokunun</string>
     <string name="master_on">ZENİT AKTİF</string>
     <string name="master_off">ZENİT BEKLEME</string>
     <string name="master_on_toast">ZENITH MOTORU AKTİF ⚡</string>
@@ -52,7 +52,7 @@
     <string name="feature_detail">Özellik ayrıntıları</string>
     <string name="hud_title">Ekrandaki HUD</string>
     <string name="hud_desc">Yüzen FPS, sıcaklık ve pil sayacı.</string>
-    <string name="hud_permission">HUD'u göstermek için yer paylaşımı iznine izin verin.</string>
+    <string name="hud_permission">HUD\'u göstermek için yer paylaşımı iznine izin verin.</string>
     <string name="hud_on">HUD etkin</string>
     <string name="hud_off">HUD durduruldu</string>
     <string name="touch_title">Dokunma Testi</string>
@@ -64,7 +64,7 @@
     <string name="log_empty">Henüz etkinlik yok.</string>
     <string name="emergency_title">Acil Durum Geri Yükleme</string>
     <string name="emergency_desc">Her şeyi kapatın ve varsayılanları geri yükleyin.</string>
-    <string name="guide_body">1. Shizuku veya AxManager'ı bağlayın. 2. Oyunlarınızı seçin. 3. Bir profil seçin ve ZENITH'i etkinleştirin.</string>
+    <string name="guide_body">1. Shizuku\'yu bağlayın. 2. Oyunlarınızı seçin. 3. Bir profil seçin ve ZENITH\'i etkinleştirin.</string>
     <string name="device_temp">Pil sıcaklığı</string>
     <string name="device_ram">Kullanılabilir RAM</string>
     <string name="device_cpu">CPU çekirdekleri</string>

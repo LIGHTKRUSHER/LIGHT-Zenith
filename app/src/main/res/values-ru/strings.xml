@@ -64,7 +64,7 @@
     <string name="log_empty">Пока нет активности.</string>
     <string name="emergency_title">Аварийное восстановление</string>
     <string name="emergency_desc">Выключите все и восстановите настройки по умолчанию.</string>
-    <string name="guide_body">1. Подключите Shizuku или AxManager. 2. Выберите свои игры. 3. Выберите профиль и активируйте ZENITH.</string>
+    <string name="guide_body">1. Подключите Shizuku. 2. Выберите игры. 3. Выберите профиль и активируйте ZENITH.</string>
     <string name="device_temp">Температура батареи</string>
     <string name="device_ram">Доступная оперативная память</string>
     <string name="device_cpu">Ядра процессора</string>

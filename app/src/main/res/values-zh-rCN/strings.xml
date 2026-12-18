@@ -64,7 +64,7 @@
     <string name="log_empty">还没有活动。</string>
     <string name="emergency_title">紧急恢复</string>
     <string name="emergency_desc">关闭所有内容并恢复默认设置。</string>
-    <string name="guide_body">1. 连接 Shizuku 或 AxManager。 2. 选择您的游戏。 3. 选择一个配置文件并激活 ZENITH。</string>
+    <string name="guide_body">1. 连接 Shizuku。 2. 选择您的游戏。 3. 选择一个配置文件并激活 ZENITH。</string>
     <string name="device_temp">电池温度</string>
     <string name="device_ram">可用内存</string>
     <string name="device_cpu">CPU核心数</string>

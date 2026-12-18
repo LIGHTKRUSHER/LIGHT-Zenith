@@ -64,7 +64,7 @@
     <string name="log_empty">Aún no hay actividad.</string>
     <string name="emergency_title">Restauración de emergencia</string>
     <string name="emergency_desc">Apague todo y restablezca los valores predeterminados.</string>
-    <string name="guide_body">1. Conecte Shizuku o AxManager. 2. Elige tus juegos. 3. Seleccione un perfil y active ZENITH.</string>
+    <string name="guide_body">1. Conecta Shizuku. 2. Elige tus juegos. 3. Selecciona un perfil y activa ZENITH.</string>
     <string name="device_temp">Temperatura de la batería</string>
     <string name="device_ram">RAM disponible</string>
     <string name="device_cpu">Núcleos de CPU</string>
