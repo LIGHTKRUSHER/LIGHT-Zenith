@@ -15,7 +15,7 @@
     <string name="status_shizuku_grant">Нажмите, чтобы разрешить Шизуку</string>
     <string name="master_on">ЗЕНИТ АКТИВИРОВАН</string>
     <string name="master_off">ЗЕНИТ В РЕЖИМЕ ОЖИДАНИЯ</string>
-    <string name="master_on_toast">ДВИГАТЕЛЬ ЗЕНИТА АКТИВИРОВАН ⚡</string>
+    <string name="master_on_toast">ДВИГАТЕЛЬ ЗЕНИТА АКТИВИРОВАН</string>
     <string name="master_off_toast">ЗЕНИТ РЕЗЕРВ ДВИГАТЕЛЯ</string>
     <string name="profiles_title">ПРОФИЛИ ПРОИЗВОДИТЕЛЬНОСТИ</string>
     <string name="profile_extreme">Экстрим</string>

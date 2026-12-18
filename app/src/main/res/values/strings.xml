@@ -15,7 +15,7 @@
     <string name="status_shizuku_grant">Tap to allow Shizuku</string>
     <string name="master_on">ZENITH ACTIVATED</string>
     <string name="master_off">ZENITH STANDBY</string>
-    <string name="master_on_toast">ZENITH ENGINE ACTIVATED ⚡</string>
+    <string name="master_on_toast">ZENITH ENGINE ACTIVATED</string>
     <string name="master_off_toast">ZENITH ENGINE STANDBY</string>
     <string name="profiles_title">PERFORMANCE PROFILES</string>
     <string name="profile_extreme">Extreme</string>

@@ -12,6 +12,7 @@ import android.os.SystemClock
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -60,14 +61,18 @@ class TouchTestActivity : AppCompatActivity() {
         val topRow = hBox().apply {
             setPadding(dp(20), dp(12), dp(20), dp(8))
         }
-        val close = makeText("✕", 16f, vantaColor(R.color.zenith_text_primary), bold = true).apply {
-            gravity = Gravity.CENTER
+        val close = ImageView(this).apply {
+            setImageResource(Icons.res("ic_x"))
+            setColorFilter(vantaColor(R.color.zenith_text_primary))
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setPadding(dp(10), dp(10), dp(10), dp(10))
             background = cardBg(
                 vantaColor(R.color.zenith_surface_elevated),
                 14,
                 vantaColor(R.color.zenith_border),
                 1
             )
+            contentDescription = getString(R.string.close)
             setOnClickListener { finish() }
         }
         topRow.addView(close, LinearLayout.LayoutParams(dp(40), dp(40)))

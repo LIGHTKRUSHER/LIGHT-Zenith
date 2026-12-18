@@ -15,7 +15,7 @@
     <string name="status_shizuku_grant">Ketuk untuk mengizinkan Shizuku</string>
     <string name="master_on">ZENITH DIAKTIFKAN</string>
     <string name="master_off">SIAGA ZENITH</string>
-    <string name="master_on_toast">MESIN ZENITH DIAKTIFKAN ⚡</string>
+    <string name="master_on_toast">MESIN ZENITH DIAKTIFKAN</string>
     <string name="master_off_toast">SIAGA MESIN ZENITH</string>
     <string name="profiles_title">PROFIL KINERJA</string>
     <string name="profile_extreme">Ekstrim</string>

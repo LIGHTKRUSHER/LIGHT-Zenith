@@ -1,10 +1,13 @@
 package com.lightkrusher.zenith
 
 import android.content.Context
+import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.view.View
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -83,4 +86,55 @@ fun Context.spacer(heightDp: Int): View = View(this).apply {
 
 fun Context.hSpacer(widthDp: Int): View = View(this).apply {
     layoutParams = LinearLayout.LayoutParams(dp(widthDp), 1)
+}
+
+/** Vector icon centered inside a rounded VANTA tile. */
+fun Context.iconTile(
+    name: String,
+    tileDp: Int,
+    iconDp: Int,
+    tint: Int,
+    fill: Int = 0,
+    radiusDp: Int = 14,
+    stroke: Int? = null
+): FrameLayout {
+    val tile = FrameLayout(this)
+    val bgFill = if (fill == 0) vantaColor(R.color.zenith_surface_high) else fill
+    val bgStroke = stroke ?: vantaColor(R.color.zenith_border)
+    tile.background = cardBg(bgFill, radiusDp, bgStroke, 1)
+    val iv = ImageView(this).apply {
+        setImageResource(Icons.res(name))
+        setColorFilter(tint)
+        scaleType = ImageView.ScaleType.FIT_CENTER
+    }
+    tile.addView(iv, FrameLayout.LayoutParams(dp(iconDp), dp(iconDp), Gravity.CENTER))
+    tile.layoutParams = LinearLayout.LayoutParams(dp(tileDp), dp(tileDp))
+    return tile
+}
+
+/** Standalone vector icon. */
+fun Context.iconView(name: String, sizeDp: Int, tint: Int): ImageView = ImageView(this).apply {
+    setImageResource(Icons.res(name))
+    setColorFilter(tint)
+    scaleType = ImageView.ScaleType.FIT_CENTER
+    layoutParams = LinearLayout.LayoutParams(dp(sizeDp), dp(sizeDp))
+}
+
+/** Adds a tinted vector icon before the text of a TextView. */
+fun TextView.setStartIcon(context: Context, name: String, tint: Int, sizeDp: Int = 18, gapDp: Int = 8) {
+    val d = ContextCompat.getDrawable(context, Icons.res(name))?.mutate() ?: return
+    d.setBounds(0, 0, context.dp(sizeDp), context.dp(sizeDp))
+    d.setTint(tint)
+    setCompoundDrawablesRelative(d, null, null, null)
+    compoundDrawablePadding = context.dp(gapDp)
+}
+
+/** Unselected radio ring used on profile cards. */
+fun Context.radioRing(color: Int, sizeDp: Int = 18): View = View(this).apply {
+    background = GradientDrawable().apply {
+        shape = GradientDrawable.OVAL
+        setColor(Color.TRANSPARENT)
+        setStroke(dp(1), color)
+    }
+    layoutParams = LinearLayout.LayoutParams(dp(sizeDp), dp(sizeDp))
 }

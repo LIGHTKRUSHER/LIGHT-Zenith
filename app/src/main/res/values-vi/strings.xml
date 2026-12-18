@@ -15,7 +15,7 @@
     <string name="status_shizuku_grant">Nhấn để cho phép Shizuku</string>
     <string name="master_on">ZENITH KÍCH HOẠT</string>
     <string name="master_off">CHỜ ZENITH</string>
-    <string name="master_on_toast">ĐỘNG CƠ ZENITH ĐƯỢC KÍCH HOẠT ⚡</string>
+    <string name="master_on_toast">ĐỘNG CƠ ZENITH ĐƯỢC KÍCH HOẠT</string>
     <string name="master_off_toast">CHỜ ĐỘNG CƠ ZENITH</string>
     <string name="profiles_title">HỒ SƠ HIỆU SUẤT</string>
     <string name="profile_extreme">Cực đoan</string>

@@ -7,7 +7,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.Color
-import android.graphics.Typeface
 import android.net.Uri
 import android.os.BatteryManager
 import android.os.Build
@@ -18,11 +17,11 @@ import android.text.InputType
 import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
-import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -43,10 +42,10 @@ class MainActivity : AppCompatActivity() {
     )
 
     private val profileDefs = listOf(
-        ProfileDef("extreme", "🔥", R.string.profile_extreme, R.string.profile_extreme_desc),
-        ProfileDef("balanced", "⚖️", R.string.profile_balanced, R.string.profile_balanced_desc),
-        ProfileDef("battery", "🔋", R.string.profile_battery, R.string.profile_battery_desc),
-        ProfileDef("custom", "🎛️", R.string.profile_custom, R.string.profile_custom_desc)
+        ProfileDef("extreme", "ic_bolt", R.string.profile_extreme, R.string.profile_extreme_desc),
+        ProfileDef("balanced", "ic_sync", R.string.profile_balanced, R.string.profile_balanced_desc),
+        ProfileDef("battery", "ic_saver", R.string.profile_battery, R.string.profile_battery_desc),
+        ProfileDef("custom", "ic_palette", R.string.profile_custom, R.string.profile_custom_desc)
     )
 
     private lateinit var prefs: Prefs
@@ -191,8 +190,11 @@ class MainActivity : AppCompatActivity() {
     private fun buildHeader() {
         headerHost.removeAllViews()
 
-        val logo = makeText("⚡", 18f, Color.WHITE, bold = true).apply {
-            gravity = Gravity.CENTER
+        val logo = ImageView(this).apply {
+            setImageResource(Icons.res("ic_bolt"))
+            setColorFilter(Color.WHITE)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setPadding(dp(9), dp(9), dp(9), dp(9))
             background = gradientBg(
                 vantaColor(R.color.zenith_gradient_start),
                 vantaColor(R.color.zenith_gradient_end),
@@ -252,9 +254,12 @@ class MainActivity : AppCompatActivity() {
         }
         if (!Shell.ping()) {
             Toast.makeText(this, getString(R.string.status_shizuku_off), Toast.LENGTH_SHORT).show()
-            val guideName = catalog.tools.firstOrNull { it.id == "guide" }?.let { "${it.icon} ${it.name}" }
-                ?: getString(R.string.nav_tools)
-            showInfoDialog(guideName, getString(R.string.guide_body))
+            val guide = catalog.tools.firstOrNull { it.id == "guide" }
+            showInfoDialog(
+                "ic_tip",
+                guide?.name ?: getString(R.string.nav_tools),
+                getString(R.string.guide_body)
+            )
             return
         }
         try {
@@ -281,13 +286,14 @@ class MainActivity : AppCompatActivity() {
     private fun renderBottomNav() {
         bottomNavHost.removeAllViews()
         val items = listOf(
-            Triple("home", "🏠", R.string.nav_home),
-            Triple("features", "⚡", R.string.nav_features),
-            Triple("tools", "🧰", R.string.nav_tools),
-            Triple("settings", "⚙️", R.string.nav_settings)
+            Triple("home", "ic_home", R.string.nav_home),
+            Triple("features", "ic_games", R.string.nav_features),
+            Triple("tools", "ic_tools", R.string.nav_tools),
+            Triple("settings", "ic_tune", R.string.nav_settings)
         )
-        for ((tab, icon, labelRes) in items) {
+        for ((tab, iconName, labelRes) in items) {
             val selected = currentTab == tab
+            val tint = if (selected) vantaColor(R.color.zenith_accent_purple_glow) else vantaColor(R.color.zenith_text_muted)
             val item = vBox().apply {
                 gravity = Gravity.CENTER_HORIZONTAL
                 setPadding(0, dp(4), 0, dp(4))
@@ -304,16 +310,21 @@ class MainActivity : AppCompatActivity() {
             }
             item.addView(indicator, LinearLayout.LayoutParams(dp(24), dp(3)))
             item.addView(
-                makeText(icon, 18f, if (selected) vantaColor(R.color.zenith_accent_purple_glow) else vantaColor(R.color.zenith_text_muted)).apply {
-                    gravity = Gravity.CENTER
-                    setPadding(0, dp(7), 0, 0)
+                ImageView(this).apply {
+                    setImageResource(Icons.res(iconName))
+                    setColorFilter(tint)
+                    scaleType = ImageView.ScaleType.FIT_CENTER
+                },
+                LinearLayout.LayoutParams(dp(22), dp(22)).apply {
+                    topMargin = dp(8)
+                    gravity = Gravity.CENTER_HORIZONTAL
                 }
             )
             item.addView(
                 makeText(
                     getString(labelRes),
                     10.5f,
-                    if (selected) vantaColor(R.color.zenith_accent_purple_glow) else vantaColor(R.color.zenith_text_muted),
+                    tint,
                     bold = selected,
                     spacing = 0.04f
                 ).apply {
@@ -431,13 +442,8 @@ class MainActivity : AppCompatActivity() {
             }
         )
 
-        val masterBtn = makeText(
-            if (active) getString(R.string.master_off) else "⚡  " + getString(R.string.master_on),
-            14.5f,
-            Color.WHITE,
-            bold = true,
-            spacing = 0.08f
-        ).apply {
+        val masterBtn = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
             setPadding(dp(16), dp(16), dp(16), dp(16))
             background = if (active) {
@@ -450,8 +456,26 @@ class MainActivity : AppCompatActivity() {
                     vantaColor(R.color.zenith_accent_purple_glow)
                 )
             }
+            isClickable = true
             setOnClickListener { toggleMaster() }
         }
+        masterBtn.addView(
+            ImageView(this).apply {
+                setImageResource(Icons.res(if (active) "ic_power" else "ic_bolt"))
+                setColorFilter(Color.WHITE)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+            },
+            LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(9) }
+        )
+        masterBtn.addView(
+            makeText(
+                if (active) getString(R.string.master_off) else getString(R.string.master_on),
+                14.5f,
+                Color.WHITE,
+                bold = true,
+                spacing = 0.08f
+            )
+        )
         hero.addView(
             masterBtn,
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
@@ -477,11 +501,14 @@ class MainActivity : AppCompatActivity() {
                 setOnClickListener { applyProfile(p.key) }
             }
             val row = hBox()
-            val iconTile = makeText(p.icon, 19f, vantaColor(R.color.zenith_accent_purple_glow)).apply {
-                gravity = Gravity.CENTER
-                background = cardBg(vantaColor(R.color.zenith_surface_high), 14, vantaColor(R.color.zenith_border), 1)
-            }
-            row.addView(iconTile, LinearLayout.LayoutParams(dp(44), dp(44)))
+            row.addView(
+                iconTile(
+                    p.icon,
+                    44,
+                    22,
+                    vantaColor(R.color.zenith_accent_purple_glow)
+                )
+            )
             val mid = vBox().apply {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
                     marginStart = dp(14)
@@ -496,9 +523,11 @@ class MainActivity : AppCompatActivity() {
                 }
             )
             row.addView(mid)
-            row.addView(
-                makeText(if (selected) "●" else "○", 18f, if (selected) vantaColor(R.color.zenith_accent_purple_glow) else vantaColor(R.color.zenith_text_muted))
-            )
+            if (selected) {
+                row.addView(iconView("ic_check", 22, vantaColor(R.color.zenith_accent_purple_glow)))
+            } else {
+                row.addView(radioRing(vantaColor(R.color.zenith_border), 18))
+            }
             profileCard.addView(row)
             col.addView(profileCard, cardLp(12))
         }
@@ -508,7 +537,10 @@ class MainActivity : AppCompatActivity() {
         // Quick tools
         col.addView(sectionLabel(getString(R.string.tools_title)))
         col.addView(spacer(12))
-        val quickRow = hBox().apply { orientation = LinearLayout.HORIZONTAL }
+        val quickRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.TOP
+        }
         val quickTools = listOf("hud", "touch")
         for ((idx, toolId) in quickTools.withIndex()) {
             val tool = catalog.tools.firstOrNull { it.id == toolId } ?: continue
@@ -518,11 +550,12 @@ class MainActivity : AppCompatActivity() {
                 setOnClickListener { openTool(toolId) }
             }
             quickCard.addView(
-                makeText(tool.icon, 22f, vantaColor(R.color.zenith_accent_purple_glow)).apply {
-                    gravity = Gravity.CENTER
-                    background = cardBg(vantaColor(R.color.zenith_surface_high), 14, vantaColor(R.color.zenith_border), 1)
-                },
-                LinearLayout.LayoutParams(dp(44), dp(44))
+                iconTile(
+                    tool.icon,
+                    44,
+                    22,
+                    vantaColor(R.color.zenith_accent_purple_glow)
+                )
             )
             quickCard.addView(
                 makeText(tool.name, 13f, vantaColor(R.color.zenith_text_primary), bold = true).apply {
@@ -656,7 +689,8 @@ class MainActivity : AppCompatActivity() {
             inputType = InputType.TYPE_CLASS_TEXT
             imeOptions = EditorInfo.IME_ACTION_SEARCH
             background = cardBg(vantaColor(R.color.zenith_surface), 16, vantaColor(R.color.zenith_border), 1)
-            setPadding(dp(16), 0, dp(16), 0)
+            setStartIcon(this@MainActivity, "ic_search", vantaColor(R.color.zenith_text_muted), 18, 10)
+            setPadding(dp(14), 0, dp(14), 0)
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 dp(52)
@@ -720,13 +754,13 @@ class MainActivity : AppCompatActivity() {
         val host = chipsHost ?: return
         host.removeAllViews()
 
-        addChip(host, "✦ " + getString(R.string.tab_all), activeGroup == -1) {
+        addChip(host, "ic_tools", getString(R.string.tab_all), activeGroup == -1) {
             activeGroup = -1
             buildChips()
             renderFeatureList()
         }
         for (g in catalog.groups) {
-            addChip(host, "${g.icon} ${g.name}", activeGroup == g.id) {
+            addChip(host, g.icon, g.name, activeGroup == g.id) {
                 activeGroup = g.id
                 buildChips()
                 renderFeatureList()
@@ -734,13 +768,20 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun addChip(host: LinearLayout, label: String, selected: Boolean, onClick: () -> Unit) {
+    private fun addChip(host: LinearLayout, iconName: String, label: String, selected: Boolean, onClick: () -> Unit) {
         val chip = makeText(
             label,
             12.5f,
             if (selected) Color.WHITE else vantaColor(R.color.zenith_text_secondary),
             bold = selected
         ).apply {
+            setStartIcon(
+                this@MainActivity,
+                iconName,
+                if (selected) Color.WHITE else vantaColor(R.color.zenith_accent_purple_glow),
+                15,
+                6
+            )
             setPadding(dp(16), dp(10), dp(16), dp(10))
             background = if (selected) {
                 gradientBg(
@@ -795,18 +836,20 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        val groupIcons = catalog.groups.associate { it.id to it.icon }
         for (f in list) {
             val featureCard = card().apply {
                 setPadding(dp(16), dp(16), dp(16), dp(16))
                 isClickable = true
             }
             val row = hBox()
-            val iconTile = makeText(groupIcons[f.group] ?: "✨", 20f, Color.WHITE).apply {
-                gravity = Gravity.CENTER
-                background = cardBg(vantaColor(R.color.zenith_surface_high), 14, vantaColor(R.color.zenith_border), 1)
-            }
-            row.addView(iconTile, LinearLayout.LayoutParams(dp(42), dp(42)))
+            row.addView(
+                iconTile(
+                    f.icon,
+                    42,
+                    22,
+                    vantaColor(R.color.zenith_accent_purple_glow)
+                )
+            )
 
             val mid = vBox().apply {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
@@ -875,11 +918,14 @@ class MainActivity : AppCompatActivity() {
                 setOnClickListener { openTool(t.id) }
             }
             val row = hBox()
-            val tile = makeText(t.icon, 20f, vantaColor(R.color.zenith_accent_purple_glow)).apply {
-                gravity = Gravity.CENTER
-                background = cardBg(vantaColor(R.color.zenith_surface_high), 14, vantaColor(R.color.zenith_border), 1)
-            }
-            row.addView(tile, LinearLayout.LayoutParams(dp(46), dp(46)))
+            row.addView(
+                iconTile(
+                    t.icon,
+                    46,
+                    24,
+                    vantaColor(R.color.zenith_accent_purple_glow)
+                )
+            )
             val mid = vBox().apply {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
                     marginStart = dp(14)
@@ -896,7 +942,7 @@ class MainActivity : AppCompatActivity() {
                 )
             }
             row.addView(mid)
-            row.addView(makeText("›", 24f, vantaColor(R.color.zenith_accent_purple_glow), bold = true))
+            row.addView(iconView("ic_chevron_right", 22, vantaColor(R.color.zenith_accent_purple_glow)))
             toolCard.addView(row)
             col.addView(toolCard, cardLp(14))
         }
@@ -908,28 +954,32 @@ class MainActivity : AppCompatActivity() {
             "hud" -> toggleHud()
             "touch" -> startActivity(Intent(this, TouchTestActivity::class.java))
             "heat" -> showInfoDialog(
-                "🌡️ " + (tool?.name ?: getString(R.string.heat_title)),
+                tool?.icon ?: "ic_thermal",
+                tool?.name ?: getString(R.string.heat_title),
                 deviceReport() + "\n\n" + (tool?.desc ?: "")
             )
             "report" -> showInfoDialog(
-                "${tool?.icon ?: "📈"} ${tool?.name ?: getString(R.string.log_title)}",
+                tool?.icon ?: "ic_report",
+                tool?.name ?: getString(R.string.log_title),
                 deviceReport()
             )
             "log" -> showLogDialog()
             "emergency" -> confirmReset()
             "uninstall" -> confirmUninstall(tool)
             "guide" -> showInfoDialog(
-                "🧭 " + (tool?.name ?: getString(R.string.nav_tools)),
+                "ic_tip",
+                tool?.name ?: getString(R.string.nav_tools),
                 getString(R.string.guide_body)
             )
             "about" -> showAboutDialog()
             "dev" -> showInfoDialog(
-                "${tool?.icon ?: "💻"} ${tool?.name ?: ""}",
+                tool?.icon ?: "ic_brand_github",
+                tool?.name ?: "",
                 (tool?.desc ?: "") + "\n\n" + getString(R.string.about_body, appVersion())
             )
             else -> {
                 if (tool == null) return
-                showInfoDialog("${tool.icon} ${tool.name}", tool.desc)
+                showInfoDialog(tool.icon, tool.name, tool.desc)
             }
         }
     }
@@ -982,9 +1032,33 @@ class MainActivity : AppCompatActivity() {
         Toast.makeText(this, getString(R.string.hud_off), Toast.LENGTH_SHORT).show()
     }
 
+    private fun dialogTitle(iconName: String, title: String): View {
+        val row = hBox().apply {
+            setPadding(dp(24), dp(20), dp(24), dp(8))
+        }
+        row.addView(
+            iconTile(
+                iconName,
+                40,
+                22,
+                vantaColor(R.color.zenith_accent_purple_glow),
+                vantaColor(R.color.zenith_surface_high),
+                12
+            )
+        )
+        row.addView(
+            makeText(title, 18f, vantaColor(R.color.zenith_text_primary), bold = true).apply {
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginStart = dp(12)
+                }
+            }
+        )
+        return row
+    }
+
     private fun confirmReset() {
         AlertDialog.Builder(this)
-            .setTitle("🚨 " + getString(R.string.emergency_title))
+            .setCustomTitle(dialogTitle("ic_warn", getString(R.string.emergency_title)))
             .setMessage(getString(R.string.emergency_desc))
             .setPositiveButton(R.string.apply) { _, _ -> performReset() }
             .setNegativeButton(R.string.cancel, null)
@@ -1003,7 +1077,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun confirmUninstall(tool: ZenithTool?) {
         AlertDialog.Builder(this)
-            .setTitle("${tool?.icon ?: "🧹"} ${tool?.name ?: ""}")
+            .setCustomTitle(dialogTitle(tool?.icon ?: "ic_delete", tool?.name ?: ""))
             .setMessage(tool?.desc ?: "")
             .setPositiveButton(R.string.apply) { _, _ ->
                 stopService(Intent(this, HudService::class.java))
@@ -1026,19 +1100,20 @@ class MainActivity : AppCompatActivity() {
         } else {
             logs.asReversed().joinToString("\n")
         }
-        showInfoDialog("🗂️ " + getString(R.string.log_title), message)
+        showInfoDialog("ic_c_logs", getString(R.string.log_title), message)
     }
 
     private fun showAboutDialog() {
         showInfoDialog(
+            "ic_info",
             getString(R.string.about_title),
             getString(R.string.about_body, appVersion())
         )
     }
 
-    private fun showInfoDialog(title: String, message: String) {
+    private fun showInfoDialog(iconName: String, title: String, message: String) {
         AlertDialog.Builder(this)
-            .setTitle(title)
+            .setCustomTitle(dialogTitle(iconName, title))
             .setMessage(message)
             .setPositiveButton(R.string.ok, null)
             .show()
@@ -1068,7 +1143,7 @@ class MainActivity : AppCompatActivity() {
         val currentLang = ZENITH_LANGUAGES.firstOrNull { it.tag == prefs.language } ?: ZENITH_LANGUAGES.first()
         col.addView(
             actionCard(
-                "🌐",
+                "ic_lang",
                 getString(R.string.language_title),
                 if (currentLang.tag == "system") getString(R.string.language_system) else currentLang.nativeName,
                 vantaColor(R.color.zenith_border)
@@ -1078,7 +1153,7 @@ class MainActivity : AppCompatActivity() {
 
         col.addView(
             actionCard(
-                "ℹ️",
+                "ic_info",
                 getString(R.string.about_title),
                 getString(R.string.about_version, appVersion()),
                 vantaColor(R.color.zenith_border)
@@ -1089,7 +1164,7 @@ class MainActivity : AppCompatActivity() {
         val lastLog = prefs.logs().lastOrNull() ?: getString(R.string.log_empty)
         col.addView(
             actionCard(
-                "🗂️",
+                "ic_c_logs",
                 getString(R.string.log_title),
                 lastLog,
                 vantaColor(R.color.zenith_border)
@@ -1099,7 +1174,7 @@ class MainActivity : AppCompatActivity() {
 
         col.addView(
             actionCard(
-                "♻️",
+                "ic_refresh",
                 getString(R.string.reset_title),
                 getString(R.string.reset_desc),
                 vantaColor(R.color.zenith_status_offline)
@@ -1123,7 +1198,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun actionCard(
-        icon: String,
+        iconName: String,
         title: String,
         subtitle: String,
         stroke: Int,
@@ -1135,11 +1210,14 @@ class MainActivity : AppCompatActivity() {
             setOnClickListener { onClick() }
         }
         val row = hBox()
-        val tile = makeText(icon, 19f, vantaColor(R.color.zenith_accent_purple_glow)).apply {
-            gravity = Gravity.CENTER
-            background = cardBg(vantaColor(R.color.zenith_surface_high), 14, vantaColor(R.color.zenith_border), 1)
-        }
-        row.addView(tile, LinearLayout.LayoutParams(dp(44), dp(44)))
+        row.addView(
+            iconTile(
+                iconName,
+                44,
+                22,
+                vantaColor(R.color.zenith_accent_purple_glow)
+            )
+        )
         val mid = vBox().apply {
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
                 marginStart = dp(14)
@@ -1155,7 +1233,7 @@ class MainActivity : AppCompatActivity() {
             }
         )
         row.addView(mid)
-        row.addView(makeText("›", 24f, vantaColor(R.color.zenith_accent_purple_glow), bold = true))
+        row.addView(iconView("ic_chevron_right", 22, vantaColor(R.color.zenith_accent_purple_glow)))
         card.addView(row)
         return card
     }
@@ -1166,7 +1244,7 @@ class MainActivity : AppCompatActivity() {
         }.toTypedArray()
         val checked = ZENITH_LANGUAGES.indexOfFirst { it.tag == prefs.language }.coerceAtLeast(0)
         AlertDialog.Builder(this)
-            .setTitle(R.string.language_picker_title)
+            .setCustomTitle(dialogTitle("ic_lang", getString(R.string.language_picker_title)))
             .setSingleChoiceItems(labels, checked) { dialog, which ->
                 val tag = ZENITH_LANGUAGES[which].tag
                 dialog.dismiss()

@@ -4,7 +4,7 @@ import android.content.Context
 import org.json.JSONObject
 
 data class ZenithGroup(val id: Int, val icon: String, val name: String)
-data class ZenithFeature(val key: String, val group: Int, val name: String, val desc: String)
+data class ZenithFeature(val key: String, val group: Int, val icon: String, val name: String, val desc: String)
 data class ZenithTool(val id: String, val icon: String, val name: String, val desc: String)
 data class ZenithCatalog(val groups: List<ZenithGroup>, val features: List<ZenithFeature>, val tools: List<ZenithTool>)
 
@@ -20,7 +20,7 @@ object Catalog {
         val ga = root.getJSONArray("groups")
         for (i in 0 until ga.length()) {
             val o = ga.getJSONObject(i)
-            groups.add(ZenithGroup(o.getInt("id"), o.optString("icon"), pick(o, "names", lang)))
+            groups.add(ZenithGroup(o.getInt("id"), icon(o.optString("icon"), "ic_module"), pick(o, "names", lang)))
         }
 
         val features = ArrayList<ZenithFeature>()
@@ -31,6 +31,7 @@ object Catalog {
                 ZenithFeature(
                     o.getString("key"),
                     o.getInt("group"),
+                    icon(o.optString("icon"), "ic_bolt"),
                     pick(o, "names", lang),
                     pick(o, "descs", lang)
                 )
@@ -44,7 +45,7 @@ object Catalog {
             tools.add(
                 ZenithTool(
                     o.getString("id"),
-                    o.optString("icon"),
+                    icon(o.optString("icon"), "ic_tools"),
                     pick(o, "names", lang),
                     pick(o, "descs", lang)
                 )
@@ -54,6 +55,11 @@ object Catalog {
         val catalog = ZenithCatalog(groups, features, tools)
         cache[lang] = catalog
         return catalog
+    }
+
+    private fun icon(value: String, fallback: String): String {
+        val v = value.trim()
+        return if (v.startsWith("ic_")) v else fallback
     }
 
     private fun pick(obj: JSONObject, field: String, lang: String): String {

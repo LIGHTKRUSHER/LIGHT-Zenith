@@ -15,7 +15,7 @@
     <string name="status_shizuku_grant">انقر للسماح لشيزوكو</string>
     <string name="master_on">تم تفعيل زينيث</string>
     <string name="master_off">الاستعداد زينيث</string>
-    <string name="master_on_toast">تم تنشيط محرك ZENITH ⚡</string>
+    <string name="master_on_toast">تم تنشيط محرك ZENITH</string>
     <string name="master_off_toast">وضعية محرك زينيث</string>
     <string name="profiles_title">ملفات تعريف الأداء</string>
     <string name="profile_extreme">المدقع</string>

@@ -1,4 +1,4 @@
-# LIGHT-Zenith ⚡ — VANTA Edition (v2.0.0)
+# LIGHT-Zenith ⚡ — VANTA Edition (v2.0.1)
 
 > **Non-root optimization, HUD & tools dashboard** untuk ekosistem LIGHT. Tampilan neon-purple **VANTA**, 194 fitur dalam 9 grup, 24 tools, dan dukungan **9 bahasa** dengan jembatan **Shizuku**.
 
@@ -18,6 +18,7 @@ Terinspirasi dari dashboard neon purple dark mode:
 
 - Header dengan pill status Shizuku, kartu profil, kartu fitur dengan jarak lega (padding 16dp, spacing antar kartu 14dp), toggle pill neon.
 - Bottom navigation: **Beranda**, **Fitur**, **Tools**, **Setelan**.
+- **Ikon vektor asli, bukan emoji:** 105 vector drawable  dari VOID_ADB + ikon brand dari pack  (Google, Play Store, YouTube, WhatsApp, Instagram, GitHub, dll) di . Semua tile, chip, tombol, dialog, dan HUD sudah pakai ikon vektor yang di-tint neon VANTA.
 - Layout mendukung RTL (Arab) dan edge-to-edge insets.
 
 ## 🌍 Bahasa (9 + System)

@@ -15,7 +15,7 @@
     <string name="status_shizuku_grant">Shizuku\'ya izin vermek için dokunun</string>
     <string name="master_on">ZENİT AKTİF</string>
     <string name="master_off">ZENİT BEKLEME</string>
-    <string name="master_on_toast">ZENITH MOTORU AKTİF ⚡</string>
+    <string name="master_on_toast">ZENITH MOTORU AKTİF</string>
     <string name="master_off_toast">ZENITH MOTOR BEKLEMEDE</string>
     <string name="profiles_title">PERFORMANS PROFİLLERİ</string>
     <string name="profile_extreme">Aşırı</string>

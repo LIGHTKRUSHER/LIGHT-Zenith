@@ -70,7 +70,7 @@ class HudService : Service() {
         }
 
         val title = makeText(
-            "⚡ LIGHT ZENITH HUD",
+            "LIGHT ZENITH HUD",
             9.5f,
             vantaColor(R.color.zenith_accent_purple_glow),
             bold = true,
@@ -165,8 +165,8 @@ class HudService : Service() {
         val ramGb = mi.availMem.toDouble() / (1024.0 * 1024.0 * 1024.0)
 
         val time = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
-        lineMain.text = "🌡 $tempStr   🔋 $pctStr   ⚡ ${refreshRate()}Hz"
-        lineSub.text = "RAM ${String.format(Locale.US, "%.1f", ramGb)} GB   🕒 $time"
+        lineMain.text = "TEMP $tempStr   BAT $pctStr   ${refreshRate()}Hz"
+        lineSub.text = "RAM ${String.format(Locale.US, "%.1f", ramGb)} GB   $time"
     }
 
     private fun refreshRate(): Int = try {

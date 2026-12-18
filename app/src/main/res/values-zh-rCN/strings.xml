@@ -15,7 +15,7 @@
     <string name="status_shizuku_grant">点击以允许雫</string>
     <string name="master_on">ZENITH 激活</string>
     <string name="master_off">ZENITH 待机</string>
-    <string name="master_on_toast">ZENITH 引擎已启动 ⚡</string>
+    <string name="master_on_toast">ZENITH 引擎已启动</string>
     <string name="master_off_toast">ZENITH 发动机待机</string>
     <string name="profiles_title">性能概况</string>
     <string name="profile_extreme">极限</string>

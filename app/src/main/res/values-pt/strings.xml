@@ -15,7 +15,7 @@
     <string name="status_shizuku_grant">Toque para permitir Shizuku</string>
     <string name="master_on">ZÉNITE ATIVADO</string>
     <string name="master_off">ZÉNITE EM ESPERA</string>
-    <string name="master_on_toast">MOTOR ZENITH ATIVADO ⚡</string>
+    <string name="master_on_toast">MOTOR ZENITH ATIVADO</string>
     <string name="master_off_toast">MOTOR ZENITH EM ESPERA</string>
     <string name="profiles_title">PERFIS DE DESEMPENHO</string>
     <string name="profile_extreme">Extremo</string>
