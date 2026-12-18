@@ -50,13 +50,20 @@ LIGHT-Zenith natively supports dynamic loading of AxManager plugins and KernelSU
 2. **Zenith GPU Engine v2.3.3** — Non-root GPU optimizer & scheduler.
 3. **Android Resource Flow v7.0.0** — Universal fluidity & ADB optimizer.
 4. **Apex Performance v3.3** — Safe system package manager (Debloater) with whitelist protection.
-5. **Zenith Battery & RAM Plugins** — Background efficiency modules.
+
+---
+
+## 📥 Download & Build
+- **Signed APK:** unduh dari [GitHub Releases](https://github.com/LIGHTKRUSHER/LIGHT-Zenith/releases).
+- **Build lokal (debug):** `./gradlew assembleDebug` (butuh JDK 17 + Android SDK 35).
+- **Build release bertanda tangan:** otomatis lewat workflow `.github/workflows/release.yml` saat tag `v*` di-push.
 
 ---
 
 ## 📦 Repository Structure
+- `app/` — Source aplikasi Android (Kotlin, layout, drawable, values).
 - `docs/` — Full technical documentation & specs.
 - `modules/` — Configuration templates for AxManager & Shizuku plugins.
-- `plugins/` — Automation scripts & integration manifests.
+- `.github/workflows/` — CI build & signed release pipeline.
 
 © 2026 LIGHTKRUSHER / LIGHT-Zenith. All rights reserved.
