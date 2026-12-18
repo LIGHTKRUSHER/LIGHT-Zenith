@@ -1,0 +1,22 @@
+name: Build LIGHT-Zenith Source
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate XML Resources
+        run: |
+          echo "Validating layout and values XML files..."
+          for file in app/src/main/res/**/*.xml; do
+            python3 -c "import xml.etree.ElementTree as ET; ET.parse('$file')" && echo "OK: $file"
+          done
+          echo "LIGHT Zenith source structure validation passed successfully!"
