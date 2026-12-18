@@ -82,4 +82,20 @@
     <string name="about_version">Sürüm %1$s</string>
     <string name="footer">LIGHTKRUSHER / LIGHT-Zenith — VANTA Sürümü</string>
     <string name="no_results">Aramanızla eşleşen özellik yok.</string>
+    <string name="notif_enabled">%1$s etkinleştirildi</string>
+    <string name="notif_disabled">%1$s devre dışı bırakıldı</string>
+    <string name="notif_local_note">Cihaza kaydedildi · Shizuku bağlı değil</string>
+    <string name="notif_shizuku_note">Shizuku ile uygulandı</string>
+    <string name="notif_standby_note">Motor beklemede — önce ZENITH\'i açın</string>
+    <string name="note_title">Not</string>
+    <string name="detail_status">Durum</string>
+    <string name="detail_group">Grup</string>
+    <string name="detail_id">Özellik Kimliği</string>
+    <string name="filter_active">Etkin</string>
+    <string name="active_only_empty">Henüz etkin özellik yok.</string>
+    <string name="feature_note_local">ZENITH profilinize yerel olarak kaydedildi. Bazı özellikler sistem ayarlarını değiştirmek için Shizuku izni ister.</string>
+    <string name="feature_note_applied">Motor etkinken sistem ayarlarını Shizuku üzerinden gönderir.</string>
+    <string name="tool_note">Sistem komutlarını çalıştırmak için Shizuku kullanır. Shizuku durumu: %1$s.</string>
+    <string name="action_enable">Etkinleştir</string>
+    <string name="action_disable">Devre Dışı Bırak</string>
 </resources>

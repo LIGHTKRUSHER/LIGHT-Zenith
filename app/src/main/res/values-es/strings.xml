@@ -82,4 +82,20 @@
     <string name="about_version">Versión %1$s</string>
     <string name="footer">LIGHTKRUSHER / LIGHT-Zenith — Edición VANTA</string>
     <string name="no_results">Ninguna función coincide con tu búsqueda.</string>
+    <string name="notif_enabled">%1$s activado</string>
+    <string name="notif_disabled">%1$s desactivado</string>
+    <string name="notif_local_note">Guardado en el dispositivo · Shizuku no conectado</string>
+    <string name="notif_shizuku_note">Aplicado mediante Shizuku</string>
+    <string name="notif_standby_note">Motor en espera — activa ZENITH primero</string>
+    <string name="note_title">Nota</string>
+    <string name="detail_status">Estado</string>
+    <string name="detail_group">Grupo</string>
+    <string name="detail_id">ID del recurso</string>
+    <string name="filter_active">Activos</string>
+    <string name="active_only_empty">Aún no hay funciones activas.</string>
+    <string name="feature_note_local">Guardado localmente en tu perfil ZENITH. Algunas funciones necesitan permiso de Shizuku para cambiar ajustes del sistema.</string>
+    <string name="feature_note_applied">Envía ajustes del sistema mediante Shizuku mientras el motor está activo.</string>
+    <string name="tool_note">Usa Shizuku para ejecutar comandos del sistema. Estado de Shizuku: %1$s.</string>
+    <string name="action_enable">Activar</string>
+    <string name="action_disable">Desactivar</string>
 </resources>

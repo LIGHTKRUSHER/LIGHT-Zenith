@@ -1,10 +1,10 @@
-# LIGHT-Zenith ⚡ — VANTA Edition (v2.0.1)
+# LIGHT-Zenith — VANTA Edition (v2.1.0)
 
 > **Non-root optimization, HUD & tools dashboard** untuk ekosistem LIGHT. Tampilan neon-purple **VANTA**, 194 fitur dalam 9 grup, 24 tools, dan dukungan **9 bahasa** dengan jembatan **Shizuku**.
 
 ---
 
-## 🎨 VANTA UI
+## VANTA UI
 Terinspirasi dari dashboard neon purple dark mode:
 
 | Peran | Warna |
@@ -18,13 +18,17 @@ Terinspirasi dari dashboard neon purple dark mode:
 
 - Header dengan pill status Shizuku, kartu profil, kartu fitur dengan jarak lega (padding 16dp, spacing antar kartu 14dp), toggle pill neon.
 - Bottom navigation: **Beranda**, **Fitur**, **Tools**, **Setelan**.
-- **Ikon vektor asli, bukan emoji:** 105 vector drawable `ic_*` dari VOID_ADB + 18 ikon brand dari pack `uicons-brands` (Google, Play Store, YouTube, WhatsApp, Instagram, GitHub, dll) di `res/drawable/`. Semua tile, chip, tombol, dialog, dan HUD sudah pakai ikon vektor yang di-tint neon VANTA.
+- **Dialog & pop-up VANTA:** semua pop-up memakai `VantaDialog` (surface gelap `#17142A`, border neon ungu, tombol pill gradien) — bukan AlertDialog abu-abu bawaan.
+- **Notifikasi banner:** setiap fitur/profil/master yang diubah memunculkan banner VANTA di atas layar: judul aksi + status Shizuku (diterapkan lewat Shizuku / tersimpan di perangkat / mesin standby).
+- **Catatan fitur:** tap kartu fitur membuka dialog detail berisi deskripsi, grup, status, ID fitur, status Shizuku, dan catatan cara kerjanya.
+- **Tab Fitur:** chip **Aktif (N)**, header per grup dengan jumlah fitur, badge **Aktif / Nonaktif** di tiap kartu, dan toggle langsung yang memperbarui status tanpa reload.
+- **Ikon vektor asli, bukan emoji:** 105 vector drawable `ic_*` dari VOID_ADB + 18 ikon brand dari pack `uicons-brands` (Google, Play Store, YouTube, WhatsApp, Instagram, GitHub, dll) di `res/drawable/`. Semua tile, chip, tombol, dialog, dan HUD memakai ikon vektor yang di-tint neon VANTA.
 - Layout mendukung RTL (Arab) dan edge-to-edge insets.
 
-## 🌍 Bahasa (9 + System)
+## Bahasa (9 + System)
 English, Bahasa Indonesia, Português, Español, Русский, 中文, Tiếng Việt, Türkçe, العربية — seluruh UI dan katalog 194 fitur + 24 tools diterjemahkan. Pilih di **Setelan → Bahasa**.
 
-## 🚀 Fitur
+## Fitur
 - **Katalog 194 fungsi** dalam 9 grup (Game, Performa, Memori, Jaringan, Google, Layar & Suara, Baterai, Sistem, Lainnya) — dari engine VOID ADB, branding & versi LIGHT-Zenith.
 - **4 profil performa:** Extreme, Balanced, Battery Saver, Custom.
 - **Master engine switch** + pencatatan aktivitas (Activity Log).
@@ -32,17 +36,18 @@ English, Bahasa Indonesia, Português, Español, Русский, 中文, Tiếng
 - **HUD melayang:** suhu baterai, persen cas, refresh rate layar, RAM bebas, dan jam; bisa digeser (butuh izin overlay).
 - **Touch Test:** ukur report rate sentuhan (Hz) dan jumlah sentuhan dengan visual titik neon.
 - **Cek panas & laporan perangkat:** model, Android, core CPU, RAM bebas, suhu baterai.
-- **Tools lain:** Activity Log, Emergency Restore, uninstall bersih, panduan awal, tentang aplikasi, plugin/modul/skrip/editor (info & status).
+- **Tools lain:** Activity Log, Emergency Restore, uninstall bersih, panduan awal, plugin/modul/skrip/editor (info & catatan status Shizuku).
 
-## 📥 Download & Build
-- **Signed APK:** [GitHub Releases](https://github.com/LIGHTKRUSHER/LIGHT-Zenith/releases).
-- **Debug build:** `./gradlew assembleDebug` (butuh JDK 17 + Android SDK 35).
-- **Release bertanda tangan:** otomatis lewat `.github/workflows/release.yml` saat tag `v*` di-push.
+## Download & Release
+- **Signed APK:** [GitHub Releases](https://github.com/LIGHTKRUSHER/LIGHT-Zenith/releases). Asset release memakai nama berversi, misalnya `LIGHT-Zenith-v2.1.0.apk` (bukan `app-release.apk`), lengkap dengan ukuran dan SHA-256 di catatan release.
+- **Debug build:** `./gradlew assembleDebug` (butuh JDK 17 + Android SDK 35). Workflow CI mengunggah artifact `LIGHT-Zenith-v2.1.0-debug.apk`.
+- **Release bertanda tangan:** otomatis lewat `.github/workflows/release.yml` saat tag `v*` di-push (rename APK + verifikasi `apksigner` + checksum).
+- **Kenapa APK sekitar 3 MB?** Aplikasi 100% Kotlin + vector drawable XML, tanpa library native berat atau aset gambar besar. Semua kode ada di `classes.dex` (~6 MB sebelum kompresi) dan katalog di `assets/catalog.json`. Kecil itu normal karena kompresi, bukan fitur hilang.
 
-## 📦 Struktur
-- `app/src/main/java/com/lightkrusher/zenith/` — `MainActivity`, `Catalog`, `Prefs`, `Ui`, `Widgets`, `LocaleHelper`, `Shell`/`Engine`, `HudService`, `TouchTestActivity`.
+## Struktur
+- `app/src/main/java/com/lightkrusher/zenith/` — `MainActivity`, `Catalog`, `Prefs`, `Ui`, `Widgets`, `Icons`, `VantaDialog`, `LocaleHelper`, `Shell`/`Engine`, `HudService`, `TouchTestActivity`.
 - `app/src/main/assets/catalog.json` — katalog 194 fitur + 24 tools + 9 grup dalam 9 bahasa.
-- `app/src/main/res/values*/` — string 9 bahasa, palet warna & tema VANTA.
+- `app/src/main/res/values*/` — string 9 bahasa (98 key per locale), palet warna & tema VANTA.
 - `modules/` — template konfigurasi modul.
 - `.github/workflows/` — CI build & release pipeline.
 

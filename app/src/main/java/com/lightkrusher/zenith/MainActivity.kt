@@ -1,7 +1,6 @@
 package com.lightkrusher.zenith
 
 import android.app.ActivityManager
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -11,12 +10,15 @@ import android.net.Uri
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.text.Editable
 import android.text.InputType
 import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -25,7 +27,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -56,6 +57,7 @@ class MainActivity : AppCompatActivity() {
     private var searchQuery = ""
     private var pendingHud = false
 
+    private lateinit var rootOverlay: FrameLayout
     private lateinit var headerHost: LinearLayout
     private lateinit var contentHost: FrameLayout
     private lateinit var bottomNavHost: LinearLayout
@@ -64,18 +66,29 @@ class MainActivity : AppCompatActivity() {
     private var featuresStatsView: TextView? = null
     private var featuresListHost: LinearLayout? = null
     private var chipsHost: LinearLayout? = null
+    private var activeChipView: TextView? = null
+
+    private var bannerView: View? = null
+    private val bannerHandler = Handler(Looper.getMainLooper())
+    private val bannerHideRunnable = Runnable { hideBanner() }
 
     private val shizukuPermissionListener = Shizuku.OnRequestPermissionResultListener { requestCode, grantResult ->
         if (requestCode == SHIZUKU_REQUEST) {
             val granted = grantResult == PackageManager.PERMISSION_GRANTED
             prefs.log(if (granted) "Shizuku permission granted" else "Shizuku permission denied")
             if (granted && prefs.master) Engine.onMaster(this, true)
-            refreshHeader()
-            Toast.makeText(
-                this,
-                getString(if (granted) R.string.status_shizuku_ready else R.string.status_shizuku_off),
-                Toast.LENGTH_SHORT
-            ).show()
+            runOnUiThread {
+                refreshHeader()
+                showNotification(
+                    if (granted) "ic_shield" else "ic_warn",
+                    getString(if (granted) R.string.status_shizuku_ready else R.string.status_shizuku_off),
+                    getString(if (granted) R.string.notif_shizuku_note else R.string.status_shizuku_grant),
+                    vantaColor(
+                        if (granted) R.color.zenith_accent_emerald_glow
+                        else R.color.zenith_status_warning
+                    )
+                )
+            }
         }
     }
 
@@ -121,6 +134,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        bannerHandler.removeCallbacks(bannerHideRunnable)
         try {
             Shizuku.removeRequestPermissionResultListener(shizukuPermissionListener)
             Shizuku.removeBinderReceivedListener(binderReceivedListener)
@@ -141,21 +155,30 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ---------------------------------------------------------------------
-    // Root shell: header, content, bottom navigation
+    // Root shell: overlay banner, header, content, bottom navigation
     // ---------------------------------------------------------------------
 
     private fun buildRoot() {
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setBackgroundResource(R.drawable.bg_zenith_root)
-        }
-        setContentView(root)
-        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+        rootOverlay = FrameLayout(this)
+        setContentView(rootOverlay)
+        ViewCompat.setOnApplyWindowInsetsListener(rootOverlay) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
-        ViewCompat.requestApplyInsets(root)
+        ViewCompat.requestApplyInsets(rootOverlay)
+
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundResource(R.drawable.bg_zenith_root)
+        }
+        rootOverlay.addView(
+            root,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
 
         headerHost = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -185,6 +208,84 @@ class MainActivity : AppCompatActivity() {
             setPadding(dp(10), dp(8), dp(10), dp(10))
         }
         root.addView(bottomNavHost, matchParams())
+    }
+
+    /** VANTA heads-up banner for confirmations, toggles and status changes. */
+    private fun showNotification(icon: String, title: String, subtitle: String, accent: Int) {
+        val host = rootOverlay
+        bannerHandler.removeCallbacks(bannerHideRunnable)
+        bannerView?.let { (it.parent as? ViewGroup)?.removeView(it) }
+
+        val banner = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12), dp(12), dp(14), dp(12))
+            background = cardBg(vantaColor(R.color.zenith_surface_elevated), 18, accent, 1)
+            elevation = dp(10).toFloat()
+            isClickable = true
+            setOnClickListener { hideBanner() }
+        }
+        banner.addView(
+            iconTile(
+                icon,
+                36,
+                19,
+                accent,
+                vantaColor(R.color.zenith_surface_high),
+                11,
+                vantaColor(R.color.zenith_border)
+            )
+        )
+        val col = vBox().apply {
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginStart = dp(11)
+            }
+        }
+        col.addView(
+            makeText(title, 13.5f, vantaColor(R.color.zenith_text_primary), bold = true).apply {
+                maxLines = 2
+            }
+        )
+        if (subtitle.isNotBlank()) {
+            col.addView(
+                makeText(subtitle, 11.5f, vantaColor(R.color.zenith_text_secondary)).apply {
+                    setLineSpacing(dp(2).toFloat(), 1f)
+                    setPadding(0, dp(2), 0, 0)
+                    maxLines = 2
+                }
+            )
+        }
+        banner.addView(col)
+
+        val lp = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.WRAP_CONTENT,
+            Gravity.TOP
+        ).apply {
+            leftMargin = dp(18)
+            rightMargin = dp(18)
+            topMargin = dp(8)
+        }
+        banner.alpha = 0f
+        banner.translationY = -dp(16).toFloat()
+        host.addView(banner, lp)
+        bannerView = banner
+        banner.animate().alpha(1f).translationY(0f).setDuration(180).start()
+        banner.announceForAccessibility(if (subtitle.isBlank()) title else "$title. $subtitle")
+        bannerHandler.postDelayed(bannerHideRunnable, 3200L)
+    }
+
+    private fun hideBanner() {
+        val banner = bannerView ?: return
+        bannerView = null
+        banner.animate()
+            .alpha(0f)
+            .translationY(-dp(12).toFloat())
+            .setDuration(150)
+            .withEndAction {
+                (banner.parent as? ViewGroup)?.removeView(banner)
+            }
+            .start()
     }
 
     private fun buildHeader() {
@@ -249,11 +350,21 @@ class MainActivity : AppCompatActivity() {
 
     private fun onShizukuClick() {
         if (Shell.granted()) {
-            Toast.makeText(this, getString(R.string.status_shizuku_ready), Toast.LENGTH_SHORT).show()
+            showNotification(
+                "ic_shield",
+                getString(R.string.status_shizuku_ready),
+                getString(R.string.home_badge),
+                vantaColor(R.color.zenith_accent_emerald_glow)
+            )
             return
         }
         if (!Shell.ping()) {
-            Toast.makeText(this, getString(R.string.status_shizuku_off), Toast.LENGTH_SHORT).show()
+            showNotification(
+                "ic_warn",
+                getString(R.string.status_shizuku_off),
+                getString(R.string.status_shizuku_grant),
+                vantaColor(R.color.zenith_status_warning)
+            )
             val guide = catalog.tools.firstOrNull { it.id == "guide" }
             showInfoDialog(
                 "ic_tip",
@@ -265,7 +376,12 @@ class MainActivity : AppCompatActivity() {
         try {
             Shizuku.requestPermission(SHIZUKU_REQUEST)
         } catch (t: Throwable) {
-            Toast.makeText(this, t.message ?: getString(R.string.status_shizuku_off), Toast.LENGTH_SHORT).show()
+            showNotification(
+                "ic_warn",
+                getString(R.string.status_shizuku_off),
+                t.message ?: "",
+                vantaColor(R.color.zenith_status_warning)
+            )
         }
     }
 
@@ -273,6 +389,7 @@ class MainActivity : AppCompatActivity() {
         featuresStatsView = null
         featuresListHost = null
         chipsHost = null
+        activeChipView = null
         refreshHeader()
         renderBottomNav()
         when (currentTab) {
@@ -619,20 +736,38 @@ class MainActivity : AppCompatActivity() {
         prefs.master = on
         prefs.log(if (on) "Engine ON" else "Engine OFF")
         Engine.onMaster(this, on)
-        Toast.makeText(
-            this,
+        val total = catalog.features.size
+        val activeCount = prefs.enabled().size
+        val subtitle = if (on) {
+            val link = if (Shell.granted()) getString(R.string.notif_shizuku_note) else getString(R.string.notif_local_note)
+            getString(R.string.stats_enabled, activeCount, total) + " · " + link
+        } else {
+            getString(R.string.status_standby)
+        }
+        showNotification(
+            if (on) "ic_bolt" else "ic_power",
             getString(if (on) R.string.master_on_toast else R.string.master_off_toast),
-            Toast.LENGTH_SHORT
-        ).show()
+            subtitle,
+            vantaColor(
+                if (on) R.color.zenith_accent_emerald_glow
+                else R.color.zenith_accent_purple_glow
+            )
+        )
         if (currentTab == "home") render() else refreshHeader()
     }
 
     private fun applyProfile(key: String) {
         val def = profileDefs.firstOrNull { it.key == key } ?: return
+        val name = getString(def.nameRes)
         if (key == "custom") {
             prefs.profile = "custom"
             prefs.log("Profile custom selected")
-            Toast.makeText(this, getString(R.string.profile_applied, getString(def.nameRes)), Toast.LENGTH_SHORT).show()
+            showNotification(
+                def.icon,
+                getString(R.string.profile_applied, name),
+                getString(R.string.profile_custom_desc),
+                vantaColor(R.color.zenith_accent_purple_glow)
+            )
             render()
             return
         }
@@ -642,7 +777,12 @@ class MainActivity : AppCompatActivity() {
         prefs.master = true
         prefs.log("Profile $key · ${keys.size} features")
         Engine.onMaster(this, true)
-        Toast.makeText(this, getString(R.string.profile_applied, getString(def.nameRes)), Toast.LENGTH_SHORT).show()
+        showNotification(
+            def.icon,
+            getString(R.string.profile_applied, name),
+            getString(R.string.stats_enabled, keys.size, catalog.features.size),
+            vantaColor(R.color.zenith_accent_emerald_glow)
+        )
         render()
     }
 
@@ -735,7 +875,7 @@ class MainActivity : AppCompatActivity() {
         col.addView(stats)
 
         val listHost = vBox().apply {
-            setPadding(0, dp(12), 0, 0)
+            setPadding(0, dp(6), 0, 0)
         }
         featuresListHost = listHost
         col.addView(
@@ -753,12 +893,24 @@ class MainActivity : AppCompatActivity() {
     private fun buildChips() {
         val host = chipsHost ?: return
         host.removeAllViews()
+        activeChipView = null
 
         addChip(host, "ic_tools", getString(R.string.tab_all), activeGroup == -1) {
             activeGroup = -1
             buildChips()
             renderFeatureList()
         }
+        val activeChip = addChip(
+            host,
+            "ic_check",
+            "${getString(R.string.filter_active)} (${prefs.enabled().size})",
+            activeGroup == -2
+        ) {
+            activeGroup = -2
+            buildChips()
+            renderFeatureList()
+        }
+        activeChipView = activeChip
         for (g in catalog.groups) {
             addChip(host, g.icon, g.name, activeGroup == g.id) {
                 activeGroup = g.id
@@ -768,7 +920,13 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun addChip(host: LinearLayout, iconName: String, label: String, selected: Boolean, onClick: () -> Unit) {
+    private fun addChip(
+        host: LinearLayout,
+        iconName: String,
+        label: String,
+        selected: Boolean,
+        onClick: () -> Unit
+    ): TextView {
         val chip = makeText(
             label,
             12.5f,
@@ -802,7 +960,42 @@ class MainActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { marginEnd = dp(8) }
         )
+        return chip
     }
+
+    private fun groupHeader(name: String, count: Int, first: Boolean): LinearLayout =
+        hBox().apply {
+            setPadding(dp(2), if (first) dp(4) else dp(14), dp(2), dp(8))
+            addView(
+                View(this@MainActivity).apply {
+                    background = gradientBg(
+                        vantaColor(R.color.zenith_accent_purple_glow),
+                        vantaColor(R.color.zenith_accent_purple),
+                        2
+                    )
+                },
+                LinearLayout.LayoutParams(dp(3), dp(13)).apply { marginEnd = dp(8) }
+            )
+            addView(
+                makeText(
+                    name.uppercase(Locale.getDefault()),
+                    11f,
+                    vantaColor(R.color.zenith_accent_purple_glow),
+                    bold = true,
+                    spacing = 0.14f
+                ).apply {
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                }
+            )
+            addView(
+                makeText(
+                    getString(R.string.category_features, count),
+                    11f,
+                    vantaColor(R.color.zenith_text_muted),
+                    bold = true
+                )
+            )
+        }
 
     private fun renderFeatureList() {
         val host = featuresListHost ?: return
@@ -811,10 +1004,15 @@ class MainActivity : AppCompatActivity() {
         val total = catalog.features.size
         val enabled = prefs.enabled()
         featuresStatsView?.text = getString(R.string.stats_enabled, enabled.size, total)
+        activeChipView?.text = "${getString(R.string.filter_active)} (${enabled.size})"
 
         val q = searchQuery.trim().lowercase(Locale.getDefault())
         val list = catalog.features.filter { f ->
-            val inGroup = activeGroup == -1 || f.group == activeGroup
+            val inGroup = when (activeGroup) {
+                -1 -> true
+                -2 -> f.key in enabled
+                else -> f.group == activeGroup
+            }
             val matches = q.isEmpty() ||
                 f.name.lowercase(Locale.getDefault()).contains(q) ||
                 f.desc.lowercase(Locale.getDefault()).contains(q) ||
@@ -823,8 +1021,13 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (list.isEmpty()) {
+            val message = if (activeGroup == -2 && q.isEmpty()) {
+                getString(R.string.active_only_empty)
+            } else {
+                getString(R.string.no_results)
+            }
             host.addView(
-                makeText(getString(R.string.no_results), 13f, vantaColor(R.color.zenith_text_secondary)).apply {
+                makeText(message, 13f, vantaColor(R.color.zenith_text_secondary)).apply {
                     gravity = Gravity.CENTER
                     setPadding(0, dp(40), 0, dp(40))
                 },
@@ -836,10 +1039,26 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
+        var lastGroup = -1
         for (f in list) {
-            val featureCard = card().apply {
+            val isOn = f.key in enabled
+            if (activeGroup == -1 && f.group != lastGroup) {
+                val first = lastGroup == -1
+                lastGroup = f.group
+                val g = catalog.groups.firstOrNull { it.id == f.group }
+                val count = catalog.features.count { it.group == f.group }
+                host.addView(groupHeader(g?.name ?: "", count, first))
+            }
+
+            val featureCard = card(
+                vantaColor(if (isOn) R.color.zenith_surface_elevated else R.color.zenith_surface),
+                22,
+                vantaColor(if (isOn) R.color.zenith_border_glow else R.color.zenith_border),
+                1
+            ).apply {
                 setPadding(dp(16), dp(16), dp(16), dp(16))
                 isClickable = true
+                setOnClickListener { showFeatureDialog(f) }
             }
             val row = hBox()
             row.addView(
@@ -869,10 +1088,25 @@ class MainActivity : AppCompatActivity() {
                     }
                 )
             }
+            val status = makeText(
+                getString(if (isOn) R.string.enabled else R.string.disabled),
+                10.5f,
+                if (isOn) vantaColor(R.color.zenith_accent_emerald_glow) else vantaColor(R.color.zenith_text_muted),
+                bold = true
+            ).apply {
+                setPadding(dp(8), dp(3), dp(8), dp(3))
+                background = cardBg(
+                    vantaColor(if (isOn) R.color.zenith_surface_high else R.color.zenith_surface),
+                    10,
+                    vantaColor(if (isOn) R.color.zenith_accent_emerald else R.color.zenith_border),
+                    1
+                )
+            }
+            mid.addView(status, wrapParams(top = 8))
             row.addView(mid)
 
             val sw = ZenithSwitch(this).apply {
-                isOn = f.key in enabled
+                isOn = isOn
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -880,10 +1114,25 @@ class MainActivity : AppCompatActivity() {
             }
             sw.onCheckedChange = { on ->
                 onFeatureToggled(f, on)
+                status.text = getString(if (on) R.string.enabled else R.string.disabled)
+                status.setTextColor(
+                    vantaColor(if (on) R.color.zenith_accent_emerald_glow else R.color.zenith_text_muted)
+                )
+                status.background = cardBg(
+                    vantaColor(if (on) R.color.zenith_surface_high else R.color.zenith_surface),
+                    10,
+                    vantaColor(if (on) R.color.zenith_accent_emerald else R.color.zenith_border),
+                    1
+                )
+                featureCard.background = cardBg(
+                    vantaColor(if (on) R.color.zenith_surface_elevated else R.color.zenith_surface),
+                    22,
+                    vantaColor(if (on) R.color.zenith_border_glow else R.color.zenith_border),
+                    1
+                )
             }
             row.addView(sw)
             featureCard.addView(row)
-            featureCard.setOnClickListener { sw.performClick() }
             host.addView(featureCard, cardLp(14))
         }
     }
@@ -893,7 +1142,60 @@ class MainActivity : AppCompatActivity() {
         prefs.log("${if (on) "ON" else "OFF"} ${f.name}")
         if (prefs.master) Engine.onFeature(this, f.key, on)
         val total = catalog.features.size
-        featuresStatsView?.text = getString(R.string.stats_enabled, prefs.enabled().size, total)
+        val count = prefs.enabled().size
+        featuresStatsView?.text = getString(R.string.stats_enabled, count, total)
+        activeChipView?.text = "${getString(R.string.filter_active)} ($count)"
+
+        val subtitle = when {
+            !prefs.master -> getString(R.string.notif_standby_note)
+            Shell.granted() -> getString(R.string.notif_shizuku_note)
+            else -> getString(R.string.notif_local_note)
+        }
+        showNotification(
+            if (on) "ic_check" else "ic_x",
+            getString(if (on) R.string.notif_enabled else R.string.notif_disabled, f.name),
+            subtitle,
+            vantaColor(
+                if (on) R.color.zenith_accent_emerald_glow
+                else R.color.zenith_accent_purple_glow
+            )
+        )
+    }
+
+    private fun showFeatureDialog(f: ZenithFeature) {
+        val on = prefs.isEnabled(f.key)
+        val groupName = catalog.groups.firstOrNull { it.id == f.group }?.name ?: ""
+        val shizuku = when {
+            Shell.granted() -> getString(R.string.status_shizuku_ready)
+            Shell.ping() -> getString(R.string.status_shizuku_grant)
+            else -> getString(R.string.status_shizuku_off)
+        }
+        val note = buildString {
+            append(getString(R.string.detail_group)).append(": ").append(groupName).append('\n')
+            append(getString(R.string.detail_status)).append(": ")
+                .append(getString(if (on) R.string.enabled else R.string.disabled)).append('\n')
+            append(getString(R.string.detail_id)).append(": ").append(f.key).append('\n')
+            append("Shizuku: ").append(shizuku).append("\n\n")
+            append(
+                getString(
+                    if (Engine.affectsSystem(f.key)) R.string.feature_note_applied
+                    else R.string.feature_note_local
+                )
+            )
+        }
+        VantaDialog.info(
+            this,
+            f.icon,
+            f.name,
+            f.desc,
+            noteTitle = getString(R.string.note_title),
+            note = note,
+            positiveLabel = getString(if (on) R.string.action_disable else R.string.action_enable),
+            onPositive = {
+                onFeatureToggled(f, !on)
+                renderFeatureList()
+            }
+        )
     }
 
     // ---------------------------------------------------------------------
@@ -941,11 +1243,47 @@ class MainActivity : AppCompatActivity() {
                     }
                 )
             }
+            if (t.id == "hud") {
+                val hudOn = prefs.hudRunning
+                mid.addView(
+                    makeText(
+                        getString(if (hudOn) R.string.enabled else R.string.disabled),
+                        10.5f,
+                        if (hudOn) vantaColor(R.color.zenith_accent_emerald_glow) else vantaColor(R.color.zenith_text_muted),
+                        bold = true
+                    ).apply {
+                        setPadding(dp(8), dp(3), dp(8), dp(3))
+                        background = cardBg(
+                            vantaColor(if (hudOn) R.color.zenith_surface_high else R.color.zenith_surface),
+                            10,
+                            vantaColor(if (hudOn) R.color.zenith_accent_emerald else R.color.zenith_border),
+                            1
+                        )
+                    },
+                    wrapParams(top = 8)
+                )
+            }
             row.addView(mid)
             row.addView(iconView("ic_chevron_right", 22, vantaColor(R.color.zenith_accent_purple_glow)))
             toolCard.addView(row)
             col.addView(toolCard, cardLp(14))
         }
+    }
+
+    private fun showToolDialog(tool: ZenithTool) {
+        val shizuku = when {
+            Shell.granted() -> getString(R.string.status_shizuku_ready)
+            Shell.ping() -> getString(R.string.status_shizuku_grant)
+            else -> getString(R.string.status_shizuku_off)
+        }
+        VantaDialog.info(
+            this,
+            tool.icon,
+            tool.name,
+            tool.desc.ifBlank { getString(R.string.tools_subtitle) },
+            noteTitle = getString(R.string.note_title),
+            note = getString(R.string.tool_note, shizuku)
+        )
     }
 
     private fun openTool(id: String) {
@@ -979,7 +1317,7 @@ class MainActivity : AppCompatActivity() {
             )
             else -> {
                 if (tool == null) return
-                showInfoDialog(tool.icon, tool.name, tool.desc)
+                showToolDialog(tool)
             }
         }
     }
@@ -991,7 +1329,12 @@ class MainActivity : AppCompatActivity() {
         }
         if (!Settings.canDrawOverlays(this)) {
             pendingHud = true
-            Toast.makeText(this, getString(R.string.hud_permission), Toast.LENGTH_SHORT).show()
+            showNotification(
+                "ic_warn",
+                getString(R.string.hud_permission),
+                getString(R.string.hud_permission_denied),
+                vantaColor(R.color.zenith_status_warning)
+            )
             try {
                 startActivity(
                     Intent(
@@ -1001,7 +1344,12 @@ class MainActivity : AppCompatActivity() {
                 )
             } catch (t: Throwable) {
                 pendingHud = false
-                Toast.makeText(this, getString(R.string.hud_permission_denied), Toast.LENGTH_SHORT).show()
+                showNotification(
+                    "ic_warn",
+                    getString(R.string.hud_permission_denied),
+                    t.message ?: "",
+                    vantaColor(R.color.zenith_status_offline)
+                )
             }
             return
         }
@@ -1010,7 +1358,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun startHud() {
         if (!Settings.canDrawOverlays(this)) {
-            Toast.makeText(this, getString(R.string.hud_permission_denied), Toast.LENGTH_SHORT).show()
+            showNotification(
+                "ic_warn",
+                getString(R.string.hud_permission_denied),
+                getString(R.string.hud_permission),
+                vantaColor(R.color.zenith_status_warning)
+            )
             return
         }
         prefs.hudRunning = true
@@ -1018,51 +1371,49 @@ class MainActivity : AppCompatActivity() {
             startService(Intent(this, HudService::class.java))
         } catch (t: Throwable) {
             prefs.hudRunning = false
-            Toast.makeText(this, t.message ?: getString(R.string.hud_permission_denied), Toast.LENGTH_SHORT).show()
+            showNotification(
+                "ic_warn",
+                getString(R.string.hud_permission_denied),
+                t.message ?: "",
+                vantaColor(R.color.zenith_status_offline)
+            )
             return
         }
         prefs.log("HUD on")
-        Toast.makeText(this, getString(R.string.hud_on), Toast.LENGTH_SHORT).show()
+        val tool = catalog.tools.firstOrNull { it.id == "hud" }
+        showNotification(
+            tool?.icon ?: "ic_stat",
+            getString(R.string.hud_on),
+            getString(R.string.hud_desc),
+            vantaColor(R.color.zenith_accent_emerald_glow)
+        )
+        if (currentTab == "tools") render()
     }
 
     private fun stopHud() {
         stopService(Intent(this, HudService::class.java))
         prefs.hudRunning = false
         prefs.log("HUD off")
-        Toast.makeText(this, getString(R.string.hud_off), Toast.LENGTH_SHORT).show()
-    }
-
-    private fun dialogTitle(iconName: String, title: String): View {
-        val row = hBox().apply {
-            setPadding(dp(24), dp(20), dp(24), dp(8))
-        }
-        row.addView(
-            iconTile(
-                iconName,
-                40,
-                22,
-                vantaColor(R.color.zenith_accent_purple_glow),
-                vantaColor(R.color.zenith_surface_high),
-                12
-            )
+        val tool = catalog.tools.firstOrNull { it.id == "hud" }
+        showNotification(
+            tool?.icon ?: "ic_stat",
+            getString(R.string.hud_off),
+            getString(R.string.status_standby),
+            vantaColor(R.color.zenith_accent_purple_glow)
         )
-        row.addView(
-            makeText(title, 18f, vantaColor(R.color.zenith_text_primary), bold = true).apply {
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
-                    marginStart = dp(12)
-                }
-            }
-        )
-        return row
+        if (currentTab == "tools") render()
     }
 
     private fun confirmReset() {
-        AlertDialog.Builder(this)
-            .setCustomTitle(dialogTitle("ic_warn", getString(R.string.emergency_title)))
-            .setMessage(getString(R.string.emergency_desc))
-            .setPositiveButton(R.string.apply) { _, _ -> performReset() }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+        VantaDialog.info(
+            this,
+            "ic_warn",
+            getString(R.string.emergency_title),
+            getString(R.string.emergency_desc),
+            positiveLabel = getString(R.string.apply),
+            onPositive = { performReset() },
+            negativeLabel = getString(R.string.cancel)
+        )
     }
 
     private fun performReset() {
@@ -1071,26 +1422,39 @@ class MainActivity : AppCompatActivity() {
         prefs.hudRunning = false
         prefs.log("All changes restored")
         Engine.onMaster(this, false)
-        Toast.makeText(this, getString(R.string.reset_done), Toast.LENGTH_SHORT).show()
+        showNotification(
+            "ic_refresh",
+            getString(R.string.reset_done),
+            getString(R.string.status_standby),
+            vantaColor(R.color.zenith_accent_purple_glow)
+        )
         render()
     }
 
     private fun confirmUninstall(tool: ZenithTool?) {
-        AlertDialog.Builder(this)
-            .setCustomTitle(dialogTitle(tool?.icon ?: "ic_delete", tool?.name ?: ""))
-            .setMessage(tool?.desc ?: "")
-            .setPositiveButton(R.string.apply) { _, _ ->
+        VantaDialog.info(
+            this,
+            tool?.icon ?: "ic_delete",
+            tool?.name ?: "",
+            tool?.desc ?: "",
+            positiveLabel = getString(R.string.apply),
+            onPositive = {
                 stopService(Intent(this, HudService::class.java))
                 prefs.resetAll()
                 prefs.hudRunning = false
                 try {
                     startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:$packageName")))
                 } catch (t: Throwable) {
-                    Toast.makeText(this, t.message ?: "", Toast.LENGTH_SHORT).show()
+                    showNotification(
+                        "ic_warn",
+                        t.message ?: "",
+                        getString(R.string.status_standby),
+                        vantaColor(R.color.zenith_status_warning)
+                    )
                 }
-            }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+            },
+            negativeLabel = getString(R.string.cancel)
+        )
     }
 
     private fun showLogDialog() {
@@ -1100,11 +1464,12 @@ class MainActivity : AppCompatActivity() {
         } else {
             logs.asReversed().joinToString("\n")
         }
-        showInfoDialog("ic_c_logs", getString(R.string.log_title), message)
+        VantaDialog.info(this, "ic_c_logs", getString(R.string.log_title), message)
     }
 
     private fun showAboutDialog() {
-        showInfoDialog(
+        VantaDialog.info(
+            this,
             "ic_info",
             getString(R.string.about_title),
             getString(R.string.about_body, appVersion())
@@ -1112,11 +1477,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showInfoDialog(iconName: String, title: String, message: String) {
-        AlertDialog.Builder(this)
-            .setCustomTitle(dialogTitle(iconName, title))
-            .setMessage(message)
-            .setPositiveButton(R.string.ok, null)
-            .show()
+        VantaDialog.info(this, iconName, title, message)
     }
 
     private fun deviceReport(): String {
@@ -1241,21 +1602,22 @@ class MainActivity : AppCompatActivity() {
     private fun showLanguageDialog() {
         val labels = ZENITH_LANGUAGES.map { opt ->
             if (opt.tag == "system") getString(R.string.language_system) else opt.nativeName
-        }.toTypedArray()
+        }
         val checked = ZENITH_LANGUAGES.indexOfFirst { it.tag == prefs.language }.coerceAtLeast(0)
-        AlertDialog.Builder(this)
-            .setCustomTitle(dialogTitle("ic_lang", getString(R.string.language_picker_title)))
-            .setSingleChoiceItems(labels, checked) { dialog, which ->
-                val tag = ZENITH_LANGUAGES[which].tag
-                dialog.dismiss()
-                if (tag != prefs.language) {
-                    prefs.language = tag
-                    prefs.log("Language → $tag")
-                    recreate()
-                }
+        VantaDialog.list(
+            this,
+            "ic_lang",
+            getString(R.string.language_picker_title),
+            labels,
+            checked
+        ) { which ->
+            val tag = ZENITH_LANGUAGES[which].tag
+            if (tag != prefs.language) {
+                prefs.language = tag
+                prefs.log("Language → $tag")
+                recreate()
             }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+        }
     }
 
     // ---------------------------------------------------------------------
@@ -1264,9 +1626,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun appVersion(): String = try {
         val info = packageManager.getPackageInfo(packageName, 0)
-        info.versionName ?: "2.0.0"
+        info.versionName ?: "2.1.0"
     } catch (t: Throwable) {
-        "2.0.0"
+        "2.1.0"
     }
 
     private fun freeRamText(): String {

@@ -82,4 +82,20 @@
     <string name="about_version">Versi %1$s</string>
     <string name="footer">LIGHTKRUSHER / LIGHT-Zenith — Edisi VANTA</string>
     <string name="no_results">Tidak ada fitur yang cocok dengan pencarianmu.</string>
+    <string name="notif_enabled">%1$s diaktifkan</string>
+    <string name="notif_disabled">%1$s dimatikan</string>
+    <string name="notif_local_note">Tersimpan di perangkat · Shizuku belum terhubung</string>
+    <string name="notif_shizuku_note">Diterapkan lewat Shizuku</string>
+    <string name="notif_standby_note">Mesin standby — nyalakan ZENITH dulu</string>
+    <string name="note_title">Catatan</string>
+    <string name="detail_status">Status</string>
+    <string name="detail_group">Grup</string>
+    <string name="detail_id">ID Fitur</string>
+    <string name="filter_active">Aktif</string>
+    <string name="active_only_empty">Belum ada fitur yang aktif.</string>
+    <string name="feature_note_local">Tersimpan lokal di profil ZENITH. Sebagian fitur butuh izin Shizuku untuk mengubah setelan sistem.</string>
+    <string name="feature_note_applied">Mengirim setelan sistem lewat Shizuku saat mesin aktif.</string>
+    <string name="tool_note">Memakai Shizuku untuk menjalankan perintah sistem. Status Shizuku: %1$s.</string>
+    <string name="action_enable">Aktifkan</string>
+    <string name="action_disable">Nonaktifkan</string>
 </resources>

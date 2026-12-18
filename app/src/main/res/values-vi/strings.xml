@@ -82,4 +82,20 @@
     <string name="about_version">Phiên bản %1$s</string>
     <string name="footer">LIGHTKRUSHER / LIGHT-Zenith — Phiên bản VANTA</string>
     <string name="no_results">Không có tính năng nào khớp với tìm kiếm của bạn.</string>
+    <string name="notif_enabled">Đã bật %1$s</string>
+    <string name="notif_disabled">Đã tắt %1$s</string>
+    <string name="notif_local_note">Đã lưu trên thiết bị · Shizuku chưa kết nối</string>
+    <string name="notif_shizuku_note">Đã áp dụng qua Shizuku</string>
+    <string name="notif_standby_note">Động cơ đang chờ — hãy bật ZENITH trước</string>
+    <string name="note_title">Ghi chú</string>
+    <string name="detail_status">Trạng thái</string>
+    <string name="detail_group">Nhóm</string>
+    <string name="detail_id">ID tính năng</string>
+    <string name="filter_active">Đang bật</string>
+    <string name="active_only_empty">Chưa có tính năng nào được bật.</string>
+    <string name="feature_note_local">Đã lưu cục bộ trong hồ sơ ZENITH. Một số tính năng cần quyền Shizuku để thay đổi cài đặt hệ thống.</string>
+    <string name="feature_note_applied">Gửi cài đặt hệ thống qua Shizuku khi động cơ đang bật.</string>
+    <string name="tool_note">Dùng Shizuku để chạy lệnh hệ thống. Trạng thái Shizuku: %1$s.</string>
+    <string name="action_enable">Bật</string>
+    <string name="action_disable">Tắt</string>
 </resources>

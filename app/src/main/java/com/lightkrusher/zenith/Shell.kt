@@ -106,6 +106,8 @@ object Engine {
         "settings put system sound_effects_enabled 1"
     )
 
+    fun affectsSystem(key: String): Boolean = commandsFor(key, true).isNotEmpty()
+
     fun onFeature(context: Context, key: String, on: Boolean) {
         val prefs = Prefs(context)
         if (!prefs.master) return

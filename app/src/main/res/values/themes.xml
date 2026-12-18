@@ -11,5 +11,14 @@
         <item name="android:textColorSecondary">@color/zenith_text_secondary</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:colorControlActivated">@color/zenith_accent_purple</item>
+        <item name="alertDialogTheme">@style/Theme.Zenith.Dialog</item>
+        <item name="android:alertDialogTheme">@style/Theme.Zenith.Dialog</item>
+    </style>
+
+    <style name="Theme.Zenith.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@color/zenith_surface_elevated</item>
+        <item name="colorAccent">@color/zenith_accent_purple_glow</item>
+        <item name="android:textColorPrimary">@color/zenith_text_primary</item>
+        <item name="android:textColorSecondary">@color/zenith_text_secondary</item>
     </style>
 </resources>

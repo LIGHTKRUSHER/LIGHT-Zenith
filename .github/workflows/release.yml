@@ -50,22 +50,57 @@ jobs:
             -PRELEASE_KEY_PASSWORD="$RELEASE_KEY_PASSWORD" \
             --no-daemon --stacktrace
 
+      - name: Rename APK, verify signature & checksum
+        id: pkg
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          OUT="LIGHT-Zenith-v${VERSION}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$OUT"
+          SIZE=$(du -h "$OUT" | cut -f1)
+          BYTES=$(stat -c%s "$OUT")
+          SHA=$(sha256sum "$OUT" | cut -d' ' -f1)
+          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          if [ -x "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --verbose --print-certs "$OUT"
+          else
+            echo "::warning::apksigner tidak ditemukan di $APKSIGNER"
+          fi
+          echo "apk=$OUT" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+          echo "bytes=$BYTES" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "Upload: $OUT ($SIZE, $BYTES bytes, sha256 $SHA)"
+
       - name: Create Release & Upload APK
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            app/build/outputs/apk/release/app-release.apk
+            ${{ steps.pkg.outputs.apk }}
           tag_name: ${{ github.ref_name }}
-          name: LIGHT-Zenith ${{ github.ref_name }}
+          name: LIGHT-Zenith ${{ github.ref_name }} — VANTA Edition
           body: |
-            🚀 **LIGHT-Zenith ${{ github.ref_name }}**
+            ## LIGHT-Zenith ${{ github.ref_name }} — VANTA Edition
 
-            Non-root optimization & plugin engine for the LIGHT Ecosystem.
+            APK release siap pasang, ditandatangani release keystore LIGHT.
 
-            - Game Mode & FPS Lock
-            - Thermal Shield
-            - Safe Debloater
-            - Zero-Telemetry Firewall
-            - Zenith AI Core support
+            - **File:** `${{ steps.pkg.outputs.apk }}`
+            - **Versi:** ${{ steps.pkg.outputs.version }} (versionCode 4)
+            - **Ukuran:** ${{ steps.pkg.outputs.size }} (${{ steps.pkg.outputs.bytes }} bytes)
+            - **SHA-256:** `${{ steps.pkg.outputs.sha }}`
 
-            Signed with release keystore.
+            ### Catatan rilis
+            - Semua pop-up/dialog sekarang bertema VANTA gelap neon (bukan abu-abu bawaan).
+            - Notifikasi banner VANTA tiap fitur/profil/master diubah: jelas aktif atau nonaktif, plus status Shizuku.
+            - Tap kartu fitur membuka catatan lengkap: grup, status, ID fitur, dan penjelasan.
+            - Tab Fitur: chip **Aktif (N)**, header per grup, badge Aktif/Nonaktif di setiap kartu.
+            - 194 fitur, 24 tools, 9 bahasa; ikon vektor `ic_*` VOID + brand uicons.
+            - Jembatan Shizuku untuk menerapkan setelan sistem.
+
+            ### Kenapa APK sekitar 3 MB?
+            Aplikasi 100% Kotlin + resource vektor XML, tanpa library native berat atau aset gambar besar. Seluruh kode dan katalog ada di `classes.dex` (~6 MB sebelum kompresi) dan `assets/catalog.json`; ukuran kecil adalah hasil kompresi normal, bukan fitur yang hilang.
+
+            ### Cara pasang
+            1. Unduh `${{ steps.pkg.outputs.apk }}` dari halaman release ini.
+            2. Izinkan "Install unknown apps" di browser/file manager, lalu pasang.
+            3. Untuk fitur yang mengubah setelan sistem, pasang Shizuku, aktifkan, lalu beri izin ke LIGHT-Zenith lewat pill status di header.

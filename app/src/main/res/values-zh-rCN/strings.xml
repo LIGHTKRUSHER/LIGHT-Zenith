@@ -82,4 +82,20 @@
     <string name="about_version">版本 %1$s</string>
     <string name="footer">LIGHTKRUSHER / LIGHT-Zenith — VANTA 版</string>
     <string name="no_results">没有与搜索匹配的功能。</string>
+    <string name="notif_enabled">%1$s 已开启</string>
+    <string name="notif_disabled">%1$s 已关闭</string>
+    <string name="notif_local_note">已保存到设备 · Shizuku 未连接</string>
+    <string name="notif_shizuku_note">已通过 Shizuku 应用</string>
+    <string name="notif_standby_note">引擎待机中 — 请先启动 ZENITH</string>
+    <string name="note_title">说明</string>
+    <string name="detail_status">状态</string>
+    <string name="detail_group">分组</string>
+    <string name="detail_id">功能 ID</string>
+    <string name="filter_active">已开启</string>
+    <string name="active_only_empty">还没有开启的功能。</string>
+    <string name="feature_note_local">已保存在 ZENITH 配置中。部分功能需要 Shizuku 权限才能修改系统设置。</string>
+    <string name="feature_note_applied">引擎开启时通过 Shizuku 发送系统设置。</string>
+    <string name="tool_note">使用 Shizuku 执行系统命令。Shizuku 状态：%1$s。</string>
+    <string name="action_enable">开启</string>
+    <string name="action_disable">关闭</string>
 </resources>

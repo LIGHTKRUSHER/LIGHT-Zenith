@@ -82,4 +82,20 @@
     <string name="about_version">الإصدار %1$s</string>
     <string name="footer">لايتكروشر / لايت زينيث - إصدار فانتا</string>
     <string name="no_results">لا توجد ميزات تطابق بحثك.</string>
+    <string name="notif_enabled">تم تفعيل %1$s</string>
+    <string name="notif_disabled">تم إيقاف %1$s</string>
+    <string name="notif_local_note">تم الحفظ على الجهاز · Shizuku غير متصل</string>
+    <string name="notif_shizuku_note">تم التطبيق عبر Shizuku</string>
+    <string name="notif_standby_note">المحرك في وضع الاستعداد — فعّل ZENITH أولاً</string>
+    <string name="note_title">ملاحظة</string>
+    <string name="detail_status">الحالة</string>
+    <string name="detail_group">المجموعة</string>
+    <string name="detail_id">معرف الميزة</string>
+    <string name="filter_active">النشطة</string>
+    <string name="active_only_empty">لا توجد ميزات نشطة بعد.</string>
+    <string name="feature_note_local">تم الحفظ محليًا في ملف ZENITH. بعض الميزات تحتاج إذن Shizuku لتغيير إعدادات النظام.</string>
+    <string name="feature_note_applied">يرسل إعدادات النظام عبر Shizuku أثناء تشغيل المحرك.</string>
+    <string name="tool_note">يستخدم Shizuku لتشغيل أوامر النظام. حالة Shizuku: %1$s.</string>
+    <string name="action_enable">تفعيل</string>
+    <string name="action_disable">إيقاف</string>
 </resources>

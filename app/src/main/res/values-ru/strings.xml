@@ -82,4 +82,20 @@
     <string name="about_version">Версия %1$s</string>
     <string name="footer">ЛАЙТКРУШЕР / СВЕТ-Зенит — издание VANTA</string>
     <string name="no_results">Нет функций, соответствующих вашему запросу.</string>
+    <string name="notif_enabled">%1$s включено</string>
+    <string name="notif_disabled">%1$s отключено</string>
+    <string name="notif_local_note">Сохранено на устройстве · Shizuku не подключён</string>
+    <string name="notif_shizuku_note">Применено через Shizuku</string>
+    <string name="notif_standby_note">Движок в режиме ожидания — сначала включите ZENITH</string>
+    <string name="note_title">Примечание</string>
+    <string name="detail_status">Статус</string>
+    <string name="detail_group">Группа</string>
+    <string name="detail_id">ID функции</string>
+    <string name="filter_active">Активные</string>
+    <string name="active_only_empty">Активных функций пока нет.</string>
+    <string name="feature_note_local">Сохранено локально в вашем профиле ZENITH. Некоторым функциям нужно разрешение Shizuku для изменения системных настроек.</string>
+    <string name="feature_note_applied">Отправляет системные настройки через Shizuku, пока движок активен.</string>
+    <string name="tool_note">Использует Shizuku для выполнения системных команд. Статус Shizuku: %1$s.</string>
+    <string name="action_enable">Включить</string>
+    <string name="action_disable">Отключить</string>
 </resources>
