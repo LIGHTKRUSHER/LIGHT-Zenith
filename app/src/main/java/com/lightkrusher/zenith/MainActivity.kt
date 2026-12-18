@@ -1106,7 +1106,7 @@ class MainActivity : AppCompatActivity() {
             row.addView(mid)
 
             val sw = ZenithSwitch(this).apply {
-                isOn = isOn
+                this.isOn = isOn
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
