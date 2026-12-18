@@ -12,11 +12,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Create Release
+      - name: Create Release & Upload APK
         uses: softprops/action-gh-release@v1
         with:
           files: |
-            *.zip
-            *.tar.gz
+            LIGHT-Zenith-v1.0.0.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
