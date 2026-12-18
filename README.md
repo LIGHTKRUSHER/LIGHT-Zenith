@@ -22,14 +22,15 @@ Terinspirasi dari dashboard neon purple dark mode:
 - **Notifikasi banner:** setiap fitur/profil/master yang diubah memunculkan banner VANTA di atas layar: judul aksi + status Shizuku (diterapkan lewat Shizuku / tersimpan di perangkat / mesin standby).
 - **Catatan fitur:** tap kartu fitur membuka dialog detail berisi deskripsi, grup, status, ID fitur, status Shizuku, dan catatan cara kerjanya.
 - **Tab Fitur:** chip **Aktif (N)**, header per grup dengan jumlah fitur, badge **Aktif / Nonaktif** di tiap kartu, dan toggle langsung yang memperbarui status tanpa reload.
-- **Ikon vektor asli, bukan emoji:** 105 vector drawable `ic_*` dari VOID_ADB + 18 ikon brand dari pack `uicons-brands` (Google, Play Store, YouTube, WhatsApp, Instagram, GitHub, dll) di `res/drawable/`. Semua tile, chip, tombol, dialog, dan HUD memakai ikon vektor yang di-tint neon VANTA.
+- **Ikon vektor asli, bukan emoji:** 105 vector drawable `ic_*` + 18 ikon brand dari pack `uicons-brands` (Google, Play Store, YouTube, WhatsApp, Instagram, GitHub, dll) di `res/drawable/`. Semua tile, chip, tombol, dialog, dan HUD memakai ikon vektor yang di-tint neon VANTA.
 - Layout mendukung RTL (Arab) dan edge-to-edge insets.
 
 ## Bahasa (9 + System)
 English, Bahasa Indonesia, Português, Español, Русский, 中文, Tiếng Việt, Türkçe, العربية — seluruh UI dan katalog 194 fitur + 24 tools diterjemahkan. Pilih di **Setelan → Bahasa**.
 
 ## Fitur
-- **Katalog 194 fungsi** dalam 9 grup (Game, Performa, Memori, Jaringan, Google, Layar & Suara, Baterai, Sistem, Lainnya) — dari engine VOID ADB, branding & versi LIGHT-Zenith.
+- **Katalog 194 fungsi** dalam 9 grup (Game, Performa, Memori, Jaringan, Google, Layar & Suara, Baterai, Sistem, Lainnya) dengan branding & versi LIGHT-Zenith.
+- **Game Driver:** pilihan driver GPU terbaru untuk game, plus Game Mode dan deteksi game otomatis.
 - **4 profil performa:** Extreme, Balanced, Battery Saver, Custom.
 - **Master engine switch** + pencatatan aktivitas (Activity Log).
 - **Shizuku bridge:** minta izin, eksekusi perintah ADB-shell via Shizuku tanpa root. Perintah aman yang diterapkan langsung: skala animasi, blur, pembersihan cache, `am kill-all`, dan suara sistem; toggle lain tersimpan di profil dan siap diterapkan saat engine aktif.

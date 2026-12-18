@@ -83,12 +83,19 @@ jobs:
             ## LIGHT-Zenith ${{ github.ref_name }} — VANTA Edition
 
             ### Features
-            - VANTA dark neon dialogs for every pop-up, confirmation, and the language picker.
-            - VANTA notification banners when a feature, profile, or the master engine changes, including Shizuku status.
-            - Feature detail dialog with group, status, feature ID, Shizuku state, and notes.
-            - Features tab with an **Active (N)** filter, per-group headers, and **Active / Inactive** badges on every card.
-            - 194 features across 9 groups, 24 tools, and 9 languages.
-            - Vector icons from VOID `ic_*` plus the uicons brand pack.
-            - Shizuku bridge for applying system settings without root.
+            - **Game Driver** — updated GPU driver for games.
+            - **Game Mode & Auto Detect** — boosts games however they are launched.
+            - **Performance profiles** — Extreme, Balanced, Battery Saver, and Custom.
+            - **FPS & refresh tuning** — refresh match, frame pacing, GPU scale, and animation control.
+            - **Thermal control** — thermal guard, charging turbo, sustained clocks, and heat monitoring.
+            - **Memory management** — background freeze, RAM flush, cache cleaner, and process limits.
+            - **Network tuning** — ping turbo, Wi-Fi lock, data saver, and TCP tuning.
+            - **Google lighter mode** — Play Services and Play Store optimizations.
+            - **Display & audio** — vivid colors, true color, resolution, 10-band equalizer, bass, and loudness.
+            - **Battery saving** — fast doze, idle app sleep, and app optimization.
+            - **System & privacy** — debloat, telemetry block, notification and rotation controls.
+            - **Tools** — HUD, heat check, touch test, activity log, emergency restore, scripts, plugins, and Shizuku bridge.
+            - **194 features across 9 groups, 24 tools, and 9 languages.**
+
 
 
