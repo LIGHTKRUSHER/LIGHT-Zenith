@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="54"
+        android:translateY="54">
+        <!-- Outer glow ring -->
+        <group android:rotation="45">
+            <path
+                android:pathData="M-30,-30 L30,-30 L30,30 L-30,30 Z"
+                android:fillColor="#7C3AED"
+                android:strokeWidth="2"
+                android:strokeColor="#10B981"/>
+        </group>
+        <!-- Core orb -->
+        <path
+            android:pathData="M0,0 m-22,0 a22,22 0 1,1 44,0 a22,22 0 1,1 -44,0"
+            android:fillColor="#8B5CF6"/>
+        <!-- Core highlight -->
+        <path
+            android:pathData="M-12,-8 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0"
+            android:fillColor="#C084FC"/>
+        <!-- Zenith bolt -->
+        <path
+            android:pathData="M-4,6 L4,-6 L-2,-6 L2,6 L-4,6 Z"
+            android:fillColor="#F3F4F6"/>
+    </group>
+</vector>

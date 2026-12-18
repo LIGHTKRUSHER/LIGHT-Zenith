@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- LIGHT-Zenith Custom Palette (Merged MT Manager Dark + Zenith Violet & Emerald) -->
-    <color name="zenith_bg_primary">#12121A</color>
-    <color name="zenith_bg_secondary">#1E1E2E</color>
-    <color name="zenith_surface">#252538</color>
+    <color name="zenith_bg_primary">#0A0A0F</color>
+    <color name="zenith_bg_secondary">#12121A</color>
+    <color name="zenith_surface">#1A1A25</color>
+    <color name="zenith_surface_elevated">#1F1F2B</color>
     <color name="zenith_accent_purple">#8B5CF6</color>
+    <color name="zenith_accent_purple_glow">#7C3AED</color>
     <color name="zenith_accent_emerald">#10B981</color>
+    <color name="zenith_accent_emerald_glow">#34D399</color>
     <color name="zenith_text_primary">#F3F4F6</color>
     <color name="zenith_text_secondary">#9CA3AF</color>
+    <color name="zenith_text_muted">#6B7280</color>
     <color name="zenith_border">#3F3F50</color>
+    <color name="zenith_status_online">#10B981</color>
+    <color name="zenith_status_offline">#EF4444</color>
+    <color name="zenith_status_warning">#F59E0B</color>
 </resources>

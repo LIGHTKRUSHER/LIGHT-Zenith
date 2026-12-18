@@ -24,6 +24,19 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Generate Release Keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore release-keystore.jks \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=LIGHTKRUSHER, O=LIGHT Ecosystem, OU=LIGHT-Zenith" \
+            -storepass zenith_release \
+            -keypass zenith_release \
+            -alias zenith
+          cp release-keystore.jks app/build/release-keystore.jks
+
       - name: Build Release APK
         run: ./gradlew assembleRelease
 
@@ -33,3 +46,16 @@ jobs:
           files: |
             app/build/outputs/apk/release/app-release.apk
           tag_name: ${{ github.ref_name }}
+          name: LIGHT-Zenith ${{ github.ref_name }}
+          body: |
+            🚀 **LIGHT-Zenith ${{ github.ref_name }}**
+
+            Non-root optimization & plugin engine for the LIGHT Ecosystem.
+
+            - Game Mode & FPS Lock
+            - Thermal Shield
+            - Safe Debloater
+            - Zero-Telemetry Firewall
+            - Zenith AI Core support
+
+            Signed with release keystore.

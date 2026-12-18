@@ -2,9 +2,24 @@
 <resources>
     <string name="app_name">LIGHT Zenith</string>
     <string name="btn_activate">ZENITH ACTIVATE</string>
-    <string name="tab_home">Início</string>
-    <string name="tab_game">Jogo</string>
-    <string name="tab_system">Sistema</string>
-    <string name="tab_network">Rede</string>
-    <string name="tab_tools">Ferramentas</string>
+    <string name="btn_deactivate">ZENITH STANDBY</string>
+    <string name="status_online">ENGINE ONLINE</string>
+    <string name="status_offline">ENGINE STANDBY</string>
+    <string name="status_shizuku">Shizuku / AxManager: Connected</string>
+    <string name="status_shizuku_disconnected">Shizuku / AxManager: Disconnected</string>
+    <string name="card_game">🎮 Game &amp; FPS</string>
+    <string name="card_game_desc">Thermal Shield &amp; FPS Lock</string>
+    <string name="card_plugins">🔌 Gelo Plugins</string>
+    <string name="card_plugins_desc">Frost Guard &amp; GPU Engine</string>
+    <string name="card_net">🌐 Net-Matrix</string>
+    <string name="card_net_desc">Zero-Telemetry Firewall</string>
+    <string name="card_ai">🧠 AI Core</string>
+    <string name="card_ai_desc">Neural Polling &amp; Prediction</string>
+    <string name="toggle_game_mode">Game Mode</string>
+    <string name="toggle_thermal">Thermal Shield</string>
+    <string name="toggle_fps">FPS Lock 120Hz</string>
+    <string name="toggle_debloat">Safe Debloater</string>
+    <string name="applied">Applied: </string>
+    <string name="apply_failed">Failed to apply</string>
+    <string name="zenith_tagline">The Ultimate Non-Root Optimization Engine</string>
 </resources>

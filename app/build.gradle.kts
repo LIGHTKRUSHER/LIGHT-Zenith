@@ -16,17 +16,36 @@ android {
     }
 
     signingConfigs {
-        getByName("debug") {
+        create("debug") {
             enableV1Signing = true
             enableV2Signing = true
             enableV3Signing = true
         }
+        create("release") {
+            // In CI, keystore is auto-generated. See .github/workflows/release.yml
+            val storeFile = project.file(project.findProperty("RELEASE_KEYSTORE")?.toString() ?: "${project.buildDir}/release-keystore.jks")
+            storePassword = project.findProperty("RELEASE_KEYSTORE_PASSWORD")?.toString() ?: "zenith_release"
+            keyAlias = project.findProperty("RELEASE_KEY_ALIAS")?.toString() ?: "zenith"
+            keyPassword = project.findProperty("RELEASE_KEY_PASSWORD")?.toString() ?: "zenith_release"
+            if (storeFile.exists()) {
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
+            }
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            if (project.file("${project.buildDir}/release-keystore.jks").exists() ||
+                project.findProperty("RELEASE_KEYSTORE") != null
+            ) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
