@@ -152,4 +152,6 @@
     <string name="update_permission_body">LIGHT-Zenith için Bilinmeyen uygulamaları yükle seçeneğini aç, sonra tekrar Kur düğmesine bas.</string>
     <string name="update_open_settings">Ayarları aç</string>
     <string name="update_no_apk_body">Bu sürümde henüz APK dosyası yok. Daha sonra tekrar dene.</string>
+    <string name="fcm_channel_name">LIGHT-Zenith bildirimleri</string>
+    <string name="fcm_channel_desc">Sürüm güncellemeleri, duyurular ve indirme uyarıları</string>
 </resources>

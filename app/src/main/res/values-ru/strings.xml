@@ -152,4 +152,6 @@
     <string name="update_permission_body">Включите пункт Установка неизвестных приложений для LIGHT-Zenith и снова нажмите Установить.</string>
     <string name="update_open_settings">Открыть настройки</string>
     <string name="update_no_apk_body">В этом релизе пока нет APK-файла. Попробуйте позже.</string>
+    <string name="fcm_channel_name">Уведомления LIGHT-Zenith</string>
+    <string name="fcm_channel_desc">Новости релизов, объявления и уведомления о загрузке</string>
 </resources>

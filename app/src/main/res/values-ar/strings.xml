@@ -152,4 +152,6 @@
     <string name="update_permission_body">فعّل تثبيت التطبيقات غير المعروفة لـ LIGHT-Zenith ثم اضغط تثبيت مرة أخرى.</string>
     <string name="update_open_settings">فتح الإعدادات</string>
     <string name="update_no_apk_body">لا يحتوي هذا الإصدار على ملف APK بعد. حاول لاحقًا.</string>
+    <string name="fcm_channel_name">إشعارات LIGHT-Zenith</string>
+    <string name="fcm_channel_desc">تحديثات الإصدارات والإعلانات وتنبيهات التنزيل</string>
 </resources>

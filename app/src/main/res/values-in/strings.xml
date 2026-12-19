@@ -152,4 +152,6 @@
     <string name="update_permission_body">Aktifkan Izinkan aplikasi tidak dikenal untuk LIGHT-Zenith, lalu ketuk Pasang lagi.</string>
     <string name="update_open_settings">Buka pengaturan</string>
     <string name="update_no_apk_body">Rilis ini belum punya file APK. Coba lagi nanti.</string>
+    <string name="fcm_channel_name">Notifikasi LIGHT-Zenith</string>
+    <string name="fcm_channel_desc">Update rilis, pengumuman, dan info unduhan</string>
 </resources>

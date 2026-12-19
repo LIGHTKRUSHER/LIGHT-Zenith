@@ -152,4 +152,6 @@
     <string name="update_permission_body">为 LIGHT-Zenith 开启安装未知应用权限，然后再次点击安装。</string>
     <string name="update_open_settings">打开设置</string>
     <string name="update_no_apk_body">此版本尚未附带 APK 文件。请稍后再试。</string>
+    <string name="fcm_channel_name">LIGHT-Zenith 通知</string>
+    <string name="fcm_channel_desc">版本更新、公告和下载提醒</string>
 </resources>

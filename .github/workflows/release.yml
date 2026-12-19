@@ -26,6 +26,14 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
+      - name: Decode google-services.json from secret (base64)
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          printf '%s' "$GOOGLE_SERVICES_JSON" | base64 -d > app/google-services.json
+          test -s app/google-services.json || { echo "::error::Secret GOOGLE_SERVICES_JSON kosong atau bukan base64 yang valid"; exit 1; }
+          echo "google-services.json siap untuk Firebase."
+
       - name: Decode release keystore from secret (base64)
         env:
           RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
@@ -95,6 +103,7 @@ jobs:
             - Developer Profile pinned to the top of Settings, with clickable Telegram community, Magisk Modules, and GitHub links.
             - Automatic update check against GitHub Releases on launch, plus **Check for updates** in Settings with release notes.
             - In-app APK updates downloaded directly via the system DownloadManager with browser-style progress/completion notification, followed by an install prompt (no browser redirect).
+            - Firebase Cloud Messaging (FCM) push notifications with VANTA channel, foreground/background handling, automatic `updates` topic subscription, and Android 13+ notification permission prompt.
             - README now available in English and Indonesian.
             - Plugin Manager, Modules, Scripts, Brevent, Labs, and other upcoming tools remain info-only placeholders for now (marked **Info only**).
             - 194 features across 9 groups, 24 tools, and 9 languages.

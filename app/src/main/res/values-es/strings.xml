@@ -152,4 +152,6 @@
     <string name="update_permission_body">Activa Instalar apps desconocidas para LIGHT-Zenith y toca Instalar de nuevo.</string>
     <string name="update_open_settings">Abrir ajustes</string>
     <string name="update_no_apk_body">Esta versión aún no tiene archivo APK. Inténtalo más tarde.</string>
+    <string name="fcm_channel_name">Notificaciones de LIGHT-Zenith</string>
+    <string name="fcm_channel_desc">Novedades de versiones, anuncios y avisos de descarga</string>
 </resources>

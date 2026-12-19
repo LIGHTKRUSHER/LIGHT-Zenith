@@ -152,4 +152,6 @@
     <string name="update_permission_body">Bật Cài ứng dụng không rõ nguồn cho LIGHT-Zenith, rồi nhấn Cài đặt lại.</string>
     <string name="update_open_settings">Mở cài đặt</string>
     <string name="update_no_apk_body">Bản phát hành này chưa có tệp APK. Hãy thử lại sau.</string>
+    <string name="fcm_channel_name">Thông báo LIGHT-Zenith</string>
+    <string name="fcm_channel_desc">Cập nhật phiên bản, thông báo và nhắc tải xuống</string>
 </resources>

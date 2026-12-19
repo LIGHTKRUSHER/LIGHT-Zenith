@@ -61,6 +61,14 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("update_ready_pending", false)
         set(value) = sp.edit().putBoolean("update_ready_pending", value).apply()
 
+    var fcmToken: String
+        get() = sp.getString("fcm_token", "") ?: ""
+        set(value) = sp.edit().putString("fcm_token", value).apply()
+
+    var fcmPermissionAsked: Boolean
+        get() = sp.getBoolean("fcm_permission_asked", false)
+        set(value) = sp.edit().putBoolean("fcm_permission_asked", value).apply()
+
     fun enabled(): MutableSet<String> = sp.getStringSet("enabled", emptySet())!!.toMutableSet()
 
     fun setEnabled(keys: Set<String>) {

@@ -30,10 +30,12 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.messaging.FirebaseMessaging
 import rikka.shizuku.Shizuku
 import java.util.Locale
 
@@ -135,6 +137,7 @@ class MainActivity : AppCompatActivity() {
 
         buildRoot()
         render()
+        initFcm()
 
         try {
             Shizuku.addRequestPermissionResultListener(shizukuPermissionListener)
@@ -2043,11 +2046,42 @@ class MainActivity : AppCompatActivity() {
     // Device helpers
     // ---------------------------------------------------------------------
 
+    // ---------------------------------------------------------------------
+    // FCM (Firebase Cloud Messaging)
+    // ---------------------------------------------------------------------
+
+    private fun initFcm() {
+        try {
+            ZenithMessagingService.ensureChannel(this)
+            if (Build.VERSION.SDK_INT >= 33 &&
+                ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED &&
+                !prefs.fcmPermissionAsked
+            ) {
+                prefs.fcmPermissionAsked = true
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+                    FCM_NOTIFICATION_REQUEST
+                )
+            }
+            val messaging = FirebaseMessaging.getInstance()
+            messaging.subscribeToTopic(ZenithMessagingService.TOPIC_UPDATES)
+            messaging.token.addOnSuccessListener { token ->
+                if (token.isNotBlank() && prefs.fcmToken != token) {
+                    prefs.fcmToken = token
+                    prefs.log("FCM token updated")
+                }
+            }
+        } catch (t: Throwable) {
+            // Firebase / Google Play services unavailable.
+        }
+    }
+
     private fun appVersion(): String = try {
         val info = packageManager.getPackageInfo(packageName, 0)
-        info.versionName ?: "2.5.0"
+        info.versionName ?: "2.6.0"
     } catch (t: Throwable) {
-        "2.5.0"
+        "2.6.0"
     }
 
     private fun freeRamText(): String {
@@ -2075,5 +2109,6 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val SHIZUKU_REQUEST = 4101
+        private const val FCM_NOTIFICATION_REQUEST = 4102
     }
 }
