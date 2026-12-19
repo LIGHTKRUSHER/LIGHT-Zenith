@@ -42,6 +42,11 @@ class MainActivity : AppCompatActivity() {
         val descRes: Int
     )
 
+    private val infoOnlyTools = setOf(
+        "plugins", "modules", "scripts", "brevent", "crash", "gameview",
+        "network", "ramhogs", "labs", "proof", "memory", "google", "screen"
+    )
+
     private val profileDefs = listOf(
         ProfileDef("extreme", "ic_bolt", R.string.profile_extreme, R.string.profile_extreme_desc),
         ProfileDef("balanced", "ic_sync", R.string.profile_balanced, R.string.profile_balanced_desc),
@@ -658,7 +663,7 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.TOP
         }
-        val quickTools = listOf("hud", "touch")
+        val quickTools = listOf("hud", "touch", "editor")
         for ((idx, toolId) in quickTools.withIndex()) {
             val tool = catalog.tools.firstOrNull { it.id == toolId } ?: continue
             val quickCard = card(vantaColor(R.color.zenith_surface), 22, vantaColor(R.color.zenith_border), 1).apply {
@@ -873,6 +878,21 @@ class MainActivity : AppCompatActivity() {
         }
         featuresStatsView = stats
         col.addView(stats)
+        col.addView(
+            actionCard(
+                "ic_tune",
+                getString(R.string.tuning_title),
+                getString(R.string.tuning_short),
+                vantaColor(R.color.zenith_accent_purple)
+            ) { startActivity(Intent(this, TuningActivity::class.java)) },
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topMargin = dp(14)
+                bottomMargin = dp(4)
+            }
+        )
 
         val listHost = vBox().apply {
             setPadding(0, dp(6), 0, 0)
@@ -1263,6 +1283,25 @@ class MainActivity : AppCompatActivity() {
                     wrapParams(top = 8)
                 )
             }
+            if (t.id in infoOnlyTools) {
+                mid.addView(
+                    makeText(
+                        getString(R.string.tool_info_only),
+                        10.5f,
+                        vantaColor(R.color.zenith_text_muted),
+                        bold = true
+                    ).apply {
+                        setPadding(dp(8), dp(3), dp(8), dp(3))
+                        background = cardBg(
+                            vantaColor(R.color.zenith_surface_high),
+                            10,
+                            vantaColor(R.color.zenith_border),
+                            1
+                        )
+                    },
+                    wrapParams(top = 8)
+                )
+            }
             row.addView(mid)
             row.addView(iconView("ic_chevron_right", 22, vantaColor(R.color.zenith_accent_purple_glow)))
             toolCard.addView(row)
@@ -1282,7 +1321,10 @@ class MainActivity : AppCompatActivity() {
             tool.name,
             tool.desc.ifBlank { getString(R.string.tools_subtitle) },
             noteTitle = getString(R.string.note_title),
-            note = getString(R.string.tool_note, shizuku)
+            note = getString(
+                if (tool.id in infoOnlyTools) R.string.tool_info_note else R.string.tool_note,
+                shizuku
+            )
         )
     }
 
@@ -1291,6 +1333,7 @@ class MainActivity : AppCompatActivity() {
         when (id) {
             "hud" -> toggleHud()
             "touch" -> startActivity(Intent(this, TouchTestActivity::class.java))
+            "editor" -> startActivity(Intent(this, TuningActivity::class.java))
             "heat" -> showInfoDialog(
                 tool?.icon ?: "ic_thermal",
                 tool?.name ?: getString(R.string.heat_title),
@@ -1502,6 +1545,15 @@ class MainActivity : AppCompatActivity() {
         col.addView(spacer(18))
 
         val currentLang = ZENITH_LANGUAGES.firstOrNull { it.tag == prefs.language } ?: ZENITH_LANGUAGES.first()
+        col.addView(
+            actionCard(
+                "ic_tune",
+                getString(R.string.tuning_title),
+                getString(R.string.tuning_short),
+                vantaColor(R.color.zenith_accent_purple)
+            ) { startActivity(Intent(this, TuningActivity::class.java)) },
+            cardLp(14)
+        )
         col.addView(
             actionCard(
                 "ic_lang",

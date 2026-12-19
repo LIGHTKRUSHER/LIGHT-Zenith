@@ -3,10 +3,12 @@ package com.lightkrusher.zenith
 import android.app.Dialog
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.text.InputType
 import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -132,6 +134,73 @@ object VantaDialog {
             onNegative
         )
 
+        show(activity, dialog, root)
+    }
+
+    fun input(
+        activity: AppCompatActivity,
+        icon: String,
+        title: String,
+        message: String,
+        initial: String,
+        positiveLabel: String? = null,
+        negativeLabel: String? = null,
+        fieldType: Int = InputType.TYPE_CLASS_TEXT,
+        onPositive: (String) -> Unit
+    ) {
+        val dialog = base(activity)
+        val root = dialogRoot(activity)
+        root.addView(headerRow(activity, icon, title) { dialog.dismiss() })
+
+        if (message.isNotBlank()) {
+            root.addView(
+                activity.makeText(
+                    message,
+                    12.5f,
+                    activity.vantaColor(R.color.zenith_text_secondary)
+                ).apply {
+                    setLineSpacing(activity.dp(3).toFloat(), 1f)
+                },
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = activity.dp(10) }
+            )
+        }
+
+        val edit = EditText(activity).apply {
+            setText(initial)
+            setSelection(text.length)
+            inputType = fieldType
+            isSingleLine = true
+            textSize = 14f
+            setTextColor(activity.vantaColor(R.color.zenith_text_primary))
+            setHintTextColor(activity.vantaColor(R.color.zenith_text_muted))
+            background = activity.cardBg(
+                activity.vantaColor(R.color.zenith_surface_high),
+                14,
+                activity.vantaColor(R.color.zenith_border),
+                1
+            )
+            setPadding(activity.dp(14), activity.dp(12), activity.dp(14), activity.dp(12))
+        }
+        root.addView(
+            edit,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = activity.dp(12) }
+        )
+
+        addButtons(
+            activity,
+            root,
+            dialog,
+            positiveLabel,
+            { onPositive(edit.text.toString()) },
+            negativeLabel ?: activity.getString(R.string.cancel),
+            null
+        )
         show(activity, dialog, root)
     }
 

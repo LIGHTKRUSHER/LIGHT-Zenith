@@ -12,9 +12,9 @@
 
     <application
         android:allowBackup="true"
-        android:icon="@drawable/ic_launcher"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@drawable/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Zenith.VANTA">
 
@@ -32,6 +32,11 @@
             android:name=".TouchTestActivity"
             android:exported="false"
             android:label="@string/touch_title" />
+
+        <activity
+            android:name=".TuningActivity"
+            android:exported="false"
+            android:label="@string/tuning_title" />
 
         <service
             android:name=".HudService"

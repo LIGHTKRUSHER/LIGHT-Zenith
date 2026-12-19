@@ -87,8 +87,24 @@ object Engine {
         "f_freemem" -> if (on) listOf("am kill-all") else emptyList()
         "f_cleancache", "f_l_bigcache" ->
             if (on) listOf("pm trim-caches 999999999999") else emptyList()
-        "f_a_nosys", "f_l_sounds" ->
+        "f_a_nosys" ->
             listOf("settings put system sound_effects_enabled ${if (on) 0 else 1}")
+        "f_l_sounds" ->
+            listOf("settings put system sound_effects_enabled ${if (on) 0 else 1}")
+        "f_nohaptic" ->
+            listOf("settings put system haptic_feedback_enabled ${if (on) 0 else 1}")
+        "f_n_noscan" -> listOf(
+            "settings put global wifi_scan_always_enabled ${if (on) 0 else 1}",
+            "settings put global ble_scan_always_enabled ${if (on) 0 else 1}"
+        )
+        "f_n_wifiwake" ->
+            listOf("settings put global wifi_wakeup_enabled ${if (on) 0 else 1}")
+        "f_n_noprobe" ->
+            listOf("settings put global captive_portal_mode ${if (on) 0 else 1}")
+        "f_l_doze" ->
+            listOf(if (on) "dumpsys deviceidle force-idle" else "dumpsys deviceidle unforce")
+        "f_fstrim" ->
+            if (on) listOf("sm fstrim") else emptyList()
         else -> emptyList()
     }
 
@@ -103,7 +119,16 @@ object Engine {
         "settings put global transition_animation_scale 1.0",
         "settings put global animator_duration_scale 1.0",
         "settings put global disable_window_blur 0",
-        "settings put system sound_effects_enabled 1"
+        "settings put system sound_effects_enabled 1",
+        "settings delete system min_refresh_rate",
+        "settings delete system peak_refresh_rate",
+        "wm density reset",
+        "settings put system haptic_feedback_enabled 1",
+        "settings put global wifi_scan_always_enabled 1",
+        "settings put global ble_scan_always_enabled 1",
+        "settings put global wifi_wakeup_enabled 1",
+        "settings put global captive_portal_mode 1",
+        "dumpsys deviceidle unforce"
     )
 
     fun affectsSystem(key: String): Boolean = commandsFor(key, true).isNotEmpty()
@@ -137,7 +162,12 @@ object Engine {
             return
         }
         val keys = prefs.enabled()
-        val cmds = keys.flatMap { commandsFor(it, true) }.distinct()
+        val manual = ArrayList<String>()
+        prefs.manualMinHz?.let { manual.add("settings put system min_refresh_rate $it") }
+        prefs.manualPeakHz?.let { manual.add("settings put system peak_refresh_rate $it") }
+        prefs.manualAnimScale?.let { manual.addAll(scales(it)) }
+        prefs.manualDpi?.let { manual.add("wm density $it") }
+        val cmds = (keys.flatMap { commandsFor(it, true) } + manual).distinct()
         executor.execute {
             if (!Shell.available()) {
                 Prefs(app).log("Engine armed · ${keys.size} features stored (waiting for Shizuku)")

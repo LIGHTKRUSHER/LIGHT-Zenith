@@ -25,6 +25,22 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("hud_running", false)
         set(value) = sp.edit().putBoolean("hud_running", value).apply()
 
+    var manualMinHz: String?
+        get() = sp.getString("manual_min_hz", null)
+        set(value) = sp.edit().putString("manual_min_hz", value).apply()
+
+    var manualPeakHz: String?
+        get() = sp.getString("manual_peak_hz", null)
+        set(value) = sp.edit().putString("manual_peak_hz", value).apply()
+
+    var manualAnimScale: String?
+        get() = sp.getString("manual_anim_scale", null)
+        set(value) = sp.edit().putString("manual_anim_scale", value).apply()
+
+    var manualDpi: String?
+        get() = sp.getString("manual_dpi", null)
+        set(value) = sp.edit().putString("manual_dpi", value).apply()
+
     fun enabled(): MutableSet<String> = sp.getStringSet("enabled", emptySet())!!.toMutableSet()
 
     fun setEnabled(keys: Set<String>) {
@@ -70,6 +86,10 @@ class Prefs(context: Context) {
             .remove("log")
             .putBoolean("master", false)
             .putString("profile", "custom")
+            .remove("manual_min_hz")
+            .remove("manual_peak_hz")
+            .remove("manual_anim_scale")
+            .remove("manual_dpi")
             .apply()
     }
 }
