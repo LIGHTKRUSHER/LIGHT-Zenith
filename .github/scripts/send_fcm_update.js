@@ -16,8 +16,8 @@ async function main() {
   const tag = process.env.RELEASE_TAG || "";
   const version = process.env.APP_VERSION || tag.replace(/^v/i, "") || "baru";
   const label = tag || ("v" + version);
-  const title = `LIGHT-Zenith ${label} tersedia`;
-  const body = "Update baru sudah rilis. Buka aplikasi untuk memeriksa dan mengunduh pembaruan.";
+  const title = `LIGHT-Zenith ${label} is available`;
+  const body = "A new update is out. Open the app to check and download it.";
   const message = {
     topic: "updates",
     notification: { title, body },
