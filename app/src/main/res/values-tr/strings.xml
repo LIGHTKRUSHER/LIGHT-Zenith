@@ -125,4 +125,7 @@
     <string name="tool_info_only">Sadece bilgi</string>
     <string name="tool_info_note">Bu sürümde yalnızca bilgi sayfası — henüz sistem eylemi yok. Shizuku durumu: %1$s.</string>
     <string name="tuning_short">Yenileme hızı / FPS hedefi, animasyon ölçeği, DPI ve ayar düzenleyici</string>
+    <string name="link_telegram">Telegram Grubu</string>
+    <string name="link_magisk">Magisk Modülleri</string>
+    <string name="link_github">GitHub Profili</string>
 </resources>

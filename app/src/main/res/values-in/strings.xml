@@ -125,4 +125,7 @@
     <string name="tool_info_only">Info saja</string>
     <string name="tool_info_note">Hanya halaman info di versi ini — belum ada aksi sistem. Status Shizuku: %1$s.</string>
     <string name="tuning_short">Target refresh rate / FPS, skala animasi, DPI &amp; editor setelan</string>
+    <string name="link_telegram">Grup Telegram</string>
+    <string name="link_magisk">Modul Magisk</string>
+    <string name="link_github">Profil GitHub</string>
 </resources>

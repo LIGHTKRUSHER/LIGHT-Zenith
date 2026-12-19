@@ -125,4 +125,7 @@
     <string name="tool_info_only">Chỉ thông tin</string>
     <string name="tool_info_note">Chỉ là trang thông tin trong bản này — chưa có thao tác hệ thống. Trạng thái Shizuku: %1$s.</string>
     <string name="tuning_short">Tần số quét / FPS, tỷ lệ hoạt ảnh, DPI &amp; trình sửa cài đặt</string>
+    <string name="link_telegram">Nhóm Telegram</string>
+    <string name="link_magisk">Mô-đun Magisk</string>
+    <string name="link_github">Hồ sơ GitHub</string>
 </resources>

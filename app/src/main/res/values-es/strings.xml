@@ -125,4 +125,7 @@
     <string name="tool_info_only">Solo info</string>
     <string name="tool_info_note">Solo página informativa en esta versión — aún sin acción en el sistema. Estado de Shizuku: %1$s.</string>
     <string name="tuning_short">Tasa de refresco / FPS, escala de animación, DPI y editor de ajustes</string>
+    <string name="link_telegram">Grupo de Telegram</string>
+    <string name="link_magisk">Módulos Magisk</string>
+    <string name="link_github">Perfil de GitHub</string>
 </resources>

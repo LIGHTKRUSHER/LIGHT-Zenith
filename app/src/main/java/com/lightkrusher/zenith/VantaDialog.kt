@@ -1,10 +1,13 @@
 package com.lightkrusher.zenith
 
 import android.app.Dialog
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.net.Uri
 import android.text.InputType
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
@@ -15,6 +18,13 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+
+data class VantaLink(
+    val icon: String,
+    val title: String,
+    val subtitle: String,
+    val url: String
+)
 
 /**
  * VANTA-styled dialogs: dark surface, neon purple border, custom buttons.
@@ -33,11 +43,13 @@ object VantaDialog {
         onPositive: (() -> Unit)? = null,
         negativeLabel: String? = null,
         onNegative: (() -> Unit)? = null,
-        imageRes: Int? = null
+        imageRes: Int? = null,
+        links: List<VantaLink> = emptyList()
     ) {
         val dialog = base(activity)
         val root = dialogRoot(activity)
         root.addView(headerRow(activity, icon, title) { dialog.dismiss() })
+        val body = activity.vBox()
 
         if (imageRes != null) {
             val screenWidth = activity.resources.displayMetrics.widthPixels
@@ -55,7 +67,7 @@ object VantaDialog {
                 clipToOutline = true
                 contentDescription = title
             }
-            root.addView(
+            body.addView(
                 photo,
                 LinearLayout.LayoutParams(photoW, photoH).apply {
                     gravity = Gravity.CENTER_HORIZONTAL
@@ -73,34 +85,97 @@ object VantaDialog {
                 setLineSpacing(activity.dp(4).toFloat(), 1f)
                 setTextIsSelectable(true)
             }
-            val isLong = message.length > 520 || message.lines().size > 12
-            if (isLong) {
-                val scroll = ScrollView(activity).apply {
-                    isFillViewport = false
-                    addView(
-                        msg,
-                        FrameLayout.LayoutParams(
-                            FrameLayout.LayoutParams.MATCH_PARENT,
-                            FrameLayout.LayoutParams.WRAP_CONTENT
-                        )
+            body.addView(
+                msg,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = activity.dp(10) }
+            )
+        }
+
+        if (links.isNotEmpty()) {
+            val linkCol = activity.vBox()
+            for ((index, link) in links.withIndex()) {
+                val row = activity.hBox().apply {
+                    background = activity.cardBg(
+                        activity.vantaColor(R.color.zenith_surface_high),
+                        14,
+                        activity.vantaColor(R.color.zenith_border),
+                        1
                     )
+                    setPadding(
+                        activity.dp(12),
+                        activity.dp(10),
+                        activity.dp(12),
+                        activity.dp(10)
+                    )
+                    isClickable = true
+                    setOnClickListener {
+                        try {
+                            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link.url)))
+                        } catch (t: Throwable) {
+                        }
+                    }
                 }
-                root.addView(
-                    scroll,
-                    LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        activity.dp(300)
-                    ).apply { topMargin = activity.dp(10) }
+                row.addView(
+                    activity.iconTile(
+                        link.icon,
+                        34,
+                        18,
+                        activity.vantaColor(R.color.zenith_accent_purple_glow),
+                        activity.vantaColor(R.color.zenith_surface),
+                        10
+                    )
                 )
-            } else {
-                root.addView(
-                    msg,
+                val mid = activity.vBox().apply {
+                    layoutParams = LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        1f
+                    ).apply {
+                        marginStart = activity.dp(10)
+                        marginEnd = activity.dp(8)
+                    }
+                }
+                mid.addView(
+                    activity.makeText(
+                        link.title,
+                        13f,
+                        activity.vantaColor(R.color.zenith_text_primary),
+                        bold = true
+                    )
+                )
+                mid.addView(
+                    activity.makeText(
+                        link.subtitle,
+                        11f,
+                        activity.vantaColor(R.color.zenith_text_secondary)
+                    ).apply { setPadding(0, activity.dp(2), 0, 0) }
+                )
+                row.addView(mid)
+                row.addView(
+                    activity.iconView(
+                        "ic_launch",
+                        16,
+                        activity.vantaColor(R.color.zenith_accent_purple_glow)
+                    )
+                )
+                linkCol.addView(
+                    row,
                     LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
-                    ).apply { topMargin = activity.dp(10) }
+                    ).apply { bottomMargin = if (index == links.lastIndex) 0 else activity.dp(8) }
                 )
             }
+            body.addView(
+                linkCol,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = activity.dp(12) }
+            )
         }
 
         if (!note.isNullOrBlank()) {
@@ -141,13 +216,50 @@ object VantaDialog {
                     }
                 }
             )
-            root.addView(
+            body.addView(
                 panel,
                 LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply { topMargin = activity.dp(14) }
             )
+        }
+
+        if (body.childCount > 0) {
+            val metrics = activity.resources.displayMetrics
+            val contentWidth = (metrics.widthPixels - activity.dp(72)).coerceAtLeast(1)
+            body.measure(
+                View.MeasureSpec.makeMeasureSpec(contentWidth, View.MeasureSpec.AT_MOST),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+            )
+            val maxHeight = (metrics.heightPixels * 0.66f).toInt().coerceAtLeast(activity.dp(220))
+            if (body.measuredHeight > maxHeight) {
+                val scroll = ScrollView(activity).apply {
+                    isFillViewport = false
+                    addView(
+                        body,
+                        FrameLayout.LayoutParams(
+                            FrameLayout.LayoutParams.MATCH_PARENT,
+                            FrameLayout.LayoutParams.WRAP_CONTENT
+                        )
+                    )
+                }
+                root.addView(
+                    scroll,
+                    LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        maxHeight
+                    )
+                )
+            } else {
+                root.addView(
+                    body,
+                    LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    )
+                )
+            }
         }
 
         addButtons(

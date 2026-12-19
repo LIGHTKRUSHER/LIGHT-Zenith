@@ -125,4 +125,7 @@
     <string name="tool_info_only">仅信息</string>
     <string name="tool_info_note">此版本仅提供说明页面 — 尚无系统操作。Shizuku 状态：%1$s。</string>
     <string name="tuning_short">刷新率 / FPS 目标、动画缩放、DPI 与设置编辑器</string>
+    <string name="link_telegram">Telegram 群组</string>
+    <string name="link_magisk">Magisk 模块</string>
+    <string name="link_github">GitHub 主页</string>
 </resources>

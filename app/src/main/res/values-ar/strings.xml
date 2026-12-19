@@ -125,4 +125,7 @@
     <string name="tool_info_only">معلومات فقط</string>
     <string name="tool_info_note">صفحة معلومات فقط في هذا الإصدار — لا يوجد إجراء نظام بعد. حالة Shizuku: %1$s.</string>
     <string name="tuning_short">معدل التحديث / هدف FPS، مقياس الحركة، DPI ومحرر الإعدادات</string>
+    <string name="link_telegram">مجموعة تيليجرام</string>
+    <string name="link_magisk">وحدات ماجيسك</string>
+    <string name="link_github">حساب GitHub</string>
 </resources>

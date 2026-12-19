@@ -125,4 +125,7 @@
     <string name="tool_info_only">Info only</string>
     <string name="tool_info_note">Info page only in this build — no system action yet. Shizuku status: %1$s.</string>
     <string name="tuning_short">Refresh rate / FPS target, animation scale, DPI &amp; settings editor</string>
+    <string name="link_telegram">Telegram Group</string>
+    <string name="link_magisk">Magisk Modules</string>
+    <string name="link_github">GitHub Profile</string>
 </resources>

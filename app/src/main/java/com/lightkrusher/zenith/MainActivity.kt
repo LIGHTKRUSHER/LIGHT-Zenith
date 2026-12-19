@@ -1523,6 +1523,26 @@ class MainActivity : AppCompatActivity() {
             tool?.desc?.takeIf { it.isNotBlank() },
             getString(R.string.about_body, appVersion())
         ).joinToString("\n\n")
+        val links = listOf(
+            VantaLink(
+                "ic_brand_telegram",
+                getString(R.string.link_telegram),
+                "t.me/lightkrushercommunity",
+                "https://t.me/lightkrushercommunity"
+            ),
+            VantaLink(
+                "ic_module",
+                getString(R.string.link_magisk),
+                "magiskmodule.com/author/lightkrusher",
+                "https://www.magiskmodule.com/author/lightkrusher"
+            ),
+            VantaLink(
+                "ic_brand_github",
+                getString(R.string.link_github),
+                "github.com/LIGHTKRUSHER",
+                "https://github.com/LIGHTKRUSHER"
+            )
+        )
         VantaDialog.info(
             this,
             tool?.icon ?: "ic_brand_github",
@@ -1530,7 +1550,8 @@ class MainActivity : AppCompatActivity() {
             body,
             noteTitle = "LIGHTKRUSHER",
             note = "github.com/LIGHTKRUSHER/LIGHT-Zenith",
-            imageRes = R.drawable.dev_photo
+            imageRes = R.drawable.dev_photo,
+            links = links
         )
     }
 
@@ -1558,6 +1579,17 @@ class MainActivity : AppCompatActivity() {
         val (_, col) = scrollContent()
         col.addView(makeText(getString(R.string.settings_title), 24f, vantaColor(R.color.zenith_text_primary), bold = true, spacing = 0.04f))
         col.addView(spacer(18))
+
+        val devTool = catalog.tools.firstOrNull { it.id == "dev" }
+        col.addView(
+            actionCard(
+                devTool?.icon ?: "ic_brand_github",
+                devTool?.name ?: "LIGHTKRUSHER",
+                devTool?.desc ?: getString(R.string.about_body, appVersion()),
+                vantaColor(R.color.zenith_accent_purple)
+            ) { showDevProfileDialog(devTool) },
+            cardLp(14)
+        )
 
         val currentLang = ZENITH_LANGUAGES.firstOrNull { it.tag == prefs.language } ?: ZENITH_LANGUAGES.first()
         col.addView(
@@ -1657,7 +1689,7 @@ class MainActivity : AppCompatActivity() {
             makeText(subtitle, 12f, vantaColor(R.color.zenith_text_secondary)).apply {
                 setLineSpacing(dp(2).toFloat(), 1f)
                 setPadding(0, dp(5), 0, 0)
-                maxLines = 2
+                maxLines = 3
             }
         )
         row.addView(mid)
