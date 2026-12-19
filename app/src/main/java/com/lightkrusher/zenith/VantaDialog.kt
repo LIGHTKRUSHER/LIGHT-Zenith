@@ -32,11 +32,37 @@ object VantaDialog {
         positiveLabel: String? = null,
         onPositive: (() -> Unit)? = null,
         negativeLabel: String? = null,
-        onNegative: (() -> Unit)? = null
+        onNegative: (() -> Unit)? = null,
+        imageRes: Int? = null
     ) {
         val dialog = base(activity)
         val root = dialogRoot(activity)
         root.addView(headerRow(activity, icon, title) { dialog.dismiss() })
+
+        if (imageRes != null) {
+            val screenWidth = activity.resources.displayMetrics.widthPixels
+            val photoW = minOf(activity.dp(176), (screenWidth * 0.58f).toInt())
+            val photoH = (photoW * 1.34f).toInt()
+            val photo = ImageView(activity).apply {
+                setImageResource(imageRes)
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                background = activity.cardBg(
+                    activity.vantaColor(R.color.zenith_surface_high),
+                    20,
+                    activity.vantaColor(R.color.zenith_accent_purple),
+                    2
+                )
+                clipToOutline = true
+                contentDescription = title
+            }
+            root.addView(
+                photo,
+                LinearLayout.LayoutParams(photoW, photoH).apply {
+                    gravity = Gravity.CENTER_HORIZONTAL
+                    topMargin = activity.dp(12)
+                }
+            )
+        }
 
         if (message.isNotBlank()) {
             val msg = activity.makeText(

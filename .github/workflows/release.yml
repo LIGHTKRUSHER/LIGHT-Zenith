@@ -91,6 +91,9 @@ jobs:
             - VANTA dark neon dialogs and notification banners for every change.
             - Feature detail dialog with group, status, feature ID, Shizuku state, and notes.
             - Custom launcher icon from the supplied artwork (adaptive icon + round icon).
+            - Developer photo (`Dev.png`) added to the About and Developer Profile dialogs, and to the bilingual README.
+            - README now available in English and Indonesian.
+            - Plugin Manager, Modules, Scripts, Brevent, Labs, and other upcoming tools remain info-only placeholders for now (marked **Info only**).
             - 194 features across 9 groups, 24 tools, and 9 languages.
             - Vector icons and Shizuku bridge for applying settings without root.
 

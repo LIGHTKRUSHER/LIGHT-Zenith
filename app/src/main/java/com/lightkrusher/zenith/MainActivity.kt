@@ -1353,11 +1353,7 @@ class MainActivity : AppCompatActivity() {
                 getString(R.string.guide_body)
             )
             "about" -> showAboutDialog()
-            "dev" -> showInfoDialog(
-                tool?.icon ?: "ic_brand_github",
-                tool?.name ?: "",
-                (tool?.desc ?: "") + "\n\n" + getString(R.string.about_body, appVersion())
-            )
+            "dev" -> showDevProfileDialog(tool)
             else -> {
                 if (tool == null) return
                 showToolDialog(tool)
@@ -1515,7 +1511,26 @@ class MainActivity : AppCompatActivity() {
             this,
             "ic_info",
             getString(R.string.about_title),
+            getString(R.string.about_body, appVersion()),
+            noteTitle = "LIGHTKRUSHER",
+            note = "github.com/LIGHTKRUSHER/LIGHT-Zenith",
+            imageRes = R.drawable.dev_photo
+        )
+    }
+
+    private fun showDevProfileDialog(tool: ZenithTool?) {
+        val body = listOfNotNull(
+            tool?.desc?.takeIf { it.isNotBlank() },
             getString(R.string.about_body, appVersion())
+        ).joinToString("\n\n")
+        VantaDialog.info(
+            this,
+            tool?.icon ?: "ic_brand_github",
+            tool?.name ?: "LIGHTKRUSHER",
+            body,
+            noteTitle = "LIGHTKRUSHER",
+            note = "github.com/LIGHTKRUSHER/LIGHT-Zenith",
+            imageRes = R.drawable.dev_photo
         )
     }
 
