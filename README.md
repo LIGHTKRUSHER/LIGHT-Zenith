@@ -38,6 +38,7 @@ Inspired by a dark neon-purple dashboard:
 - **Developer Profile at the top of Settings:** pinned as the first card in **Settings**, with clickable links to the [Telegram community group](https://t.me/lightkrushercommunity), [Magisk Modules author page](https://www.magiskmodule.com/author/lightkrusher), and [GitHub profile](https://github.com/LIGHTKRUSHER).
 - **In-app updates:** auto-checks GitHub Releases on launch and adds **Check for updates** in Settings. Shows release notes, downloads the APK directly through the Android DownloadManager (browser-style progress/completion notification, no browser redirect), and prompts to install.
 - **Push notifications (FCM):** Firebase Cloud Messaging integration with a VANTA notification channel, foreground/background message handling, automatic subscription to the `updates` topic, and the Android 13+ notification permission prompt. `google-services.json` is injected during CI from the `GOOGLE_SERVICES_JSON` repo secret.
+- **FCM on release:** when a `v*` tag is released, the release workflow sends a push notification to the `updates` topic using the Firebase Admin SDK. Add a service account JSON to the `FIREBASE_SERVICE_ACCOUNT` repo secret (raw JSON or base64).
 - RTL (Arabic) support and edge-to-edge insets.
 
 ### Languages (9 + System)
@@ -103,6 +104,7 @@ Terinspirasi dari dashboard neon purple dark mode:
 - **Profil Pengembang di atas Pengaturan:** ditempatkan sebagai kartu pertama di **Pengaturan**, dengan tautan yang bisa diklik ke [grup Telegram](https://t.me/lightkrushercommunity), [halaman Magisk Modules](https://www.magiskmodule.com/author/lightkrusher), dan [profil GitHub](https://github.com/LIGHTKRUSHER).
 - **Update di dalam aplikasi:** otomatis cek GitHub Releases saat buka aplikasi dan menambah tombol **Periksa pembaruan** di Pengaturan. Menampilkan catatan rilis, mengunduh APK langsung lewat DownloadManager Android (notifikasi progres/selesai di bar notifikasi seperti unduhan browser, tanpa diarahkan ke browser), lalu minta pasang update.
 - **Notifikasi push (FCM):** integrasi Firebase Cloud Messaging dengan channel notifikasi VANTA, penanganan pesan foreground/background, langganan otomatis ke topik `updates`, dan permintaan izin notifikasi Android 13+. `google-services.json` disuntikkan saat CI lewat secret repo `GOOGLE_SERVICES_JSON`.
+- **FCM saat rilis:** setiap tag `v*` dirilis, workflow release mengirim push notification ke topic `updates` lewat Firebase Admin SDK. Tambahkan JSON service account ke secret repo `FIREBASE_SERVICE_ACCOUNT` (JSON mentah atau base64).
 - Layout mendukung RTL (Arab) dan edge-to-edge insets.
 
 ### Bahasa (9 + System)
