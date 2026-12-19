@@ -41,6 +41,26 @@ class Prefs(context: Context) {
         get() = sp.getString("manual_dpi", null)
         set(value) = sp.edit().putString("manual_dpi", value).apply()
 
+    var skippedUpdateVersion: String?
+        get() = sp.getString("skipped_update_version", null)
+        set(value) = sp.edit().putString("skipped_update_version", value).apply()
+
+    var updateDownloadId: Long
+        get() = sp.getLong("update_download_id", -1L)
+        set(value) = sp.edit().putLong("update_download_id", value).apply()
+
+    var updateDownloadVersion: String
+        get() = sp.getString("update_download_version", "") ?: ""
+        set(value) = sp.edit().putString("update_download_version", value).apply()
+
+    var updateDownloadFile: String
+        get() = sp.getString("update_download_file", "") ?: ""
+        set(value) = sp.edit().putString("update_download_file", value).apply()
+
+    var updateReadyPending: Boolean
+        get() = sp.getBoolean("update_ready_pending", false)
+        set(value) = sp.edit().putBoolean("update_ready_pending", value).apply()
+
     fun enabled(): MutableSet<String> = sp.getStringSet("enabled", emptySet())!!.toMutableSet()
 
     fun setEnabled(keys: Set<String>) {

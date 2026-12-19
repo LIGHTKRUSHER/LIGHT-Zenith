@@ -1,6 +1,8 @@
 package com.lightkrusher.zenith
 
 import android.app.ActivityManager
+import android.app.DownloadManager
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -28,6 +30,8 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import rikka.shizuku.Shizuku
@@ -76,6 +80,18 @@ class MainActivity : AppCompatActivity() {
     private var bannerView: View? = null
     private val bannerHandler = Handler(Looper.getMainLooper())
     private val bannerHideRunnable = Runnable { hideBanner() }
+    private var updateChecking = false
+    private var inForeground = false
+    private var installAfterPermission = false
+
+    private val downloadReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action != DownloadManager.ACTION_DOWNLOAD_COMPLETE) return
+            val id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L)
+            if (id <= 0L || id != prefs.updateDownloadId) return
+            handleDownloadFinished(id)
+        }
+    }
 
     private val shizukuPermissionListener = Shizuku.OnRequestPermissionResultListener { requestCode, grantResult ->
         if (requestCode == SHIZUKU_REQUEST) {
@@ -127,19 +143,53 @@ class MainActivity : AppCompatActivity() {
         } catch (t: Throwable) {
             // Shizuku provider not available on this device.
         }
+
+        try {
+            ContextCompat.registerReceiver(
+                this,
+                downloadReceiver,
+                IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE),
+                ContextCompat.RECEIVER_EXPORTED
+            )
+        } catch (t: Throwable) {
+            // Download receiver unavailable.
+        }
+
+        window.decorView.postDelayed({
+            if (!isFinishing && !isDestroyed) checkForUpdates(false)
+        }, 1500L)
     }
 
     override fun onResume() {
         super.onResume()
+        inForeground = true
         if (pendingHud && Settings.canDrawOverlays(this)) {
             pendingHud = false
             startHud()
         }
         refreshHeader()
+        if (installAfterPermission) {
+            installAfterPermission = false
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || packageManager.canRequestPackageInstalls()) {
+                installUpdateApk()
+            }
+        }
+        checkPendingUpdateDownload()
+        if (prefs.updateReadyPending) showUpdateReadyDialog()
+    }
+
+    override fun onPause() {
+        inForeground = false
+        super.onPause()
     }
 
     override fun onDestroy() {
         bannerHandler.removeCallbacks(bannerHideRunnable)
+        try {
+            unregisterReceiver(downloadReceiver)
+        } catch (t: Throwable) {
+            // Receiver not registered.
+        }
         try {
             Shizuku.removeRequestPermissionResultListener(shizukuPermissionListener)
             Shizuku.removeBinderReceivedListener(binderReceivedListener)
@@ -1506,6 +1556,266 @@ class MainActivity : AppCompatActivity() {
         VantaDialog.info(this, "ic_c_logs", getString(R.string.log_title), message)
     }
 
+    // ---------------------------------------------------------------------
+    // APP UPDATE (GitHub Releases + DownloadManager)
+    // ---------------------------------------------------------------------
+
+    private fun downloadStatus(id: Long): Int {
+        val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+        var status = DownloadManager.STATUS_FAILED
+        try {
+            dm.query(DownloadManager.Query().setFilterById(id))?.use { c ->
+                if (c.moveToFirst()) {
+                    val idx = c.getColumnIndex(DownloadManager.COLUMN_STATUS)
+                    if (idx >= 0) status = c.getInt(idx)
+                }
+            }
+        } catch (t: Throwable) {
+            // Treat as failed.
+        }
+        return status
+    }
+
+    private fun checkForUpdates(manual: Boolean) {
+        if (updateChecking) {
+            if (manual) {
+                showNotification(
+                    "ic_sync",
+                    getString(R.string.update_checking),
+                    getString(R.string.update_checking_note),
+                    vantaColor(R.color.zenith_accent_purple_glow)
+                )
+            }
+            return
+        }
+        updateChecking = true
+        if (manual) {
+            showNotification(
+                "ic_sync",
+                getString(R.string.update_checking),
+                getString(R.string.update_checking_note),
+                vantaColor(R.color.zenith_accent_purple_glow)
+            )
+        }
+        UpdateChecker.fetchLatest { release, error ->
+            updateChecking = false
+            if (isFinishing || isDestroyed) return@fetchLatest
+            if (release == null) {
+                if (manual) {
+                    VantaDialog.info(
+                        this,
+                        "ic_warn",
+                        getString(R.string.update_failed_title),
+                        getString(R.string.update_failed_body),
+                        noteTitle = if (!error.isNullOrBlank()) "GitHub" else null,
+                        note = error
+                    )
+                }
+                return@fetchLatest
+            }
+            val current = appVersion()
+            if (UpdateChecker.isNewer(release.version, current)) {
+                if (!manual && prefs.skippedUpdateVersion == release.version) return@fetchLatest
+                showUpdateAvailableDialog(release, current)
+            } else if (manual) {
+                VantaDialog.info(
+                    this,
+                    "ic_check",
+                    getString(R.string.update_up_to_date_title),
+                    getString(R.string.update_up_to_date_body, current)
+                )
+            }
+        }
+    }
+
+    private fun plainReleaseNotes(raw: String): String = raw.lines()
+        .map { it.trim().trimStart('#').trim().replace("**", "").replace("`", "") }
+        .filter { it.isNotBlank() }
+        .joinToString("\n")
+
+    private fun showUpdateAvailableDialog(release: ZenithRelease, current: String) {
+        val notes = plainReleaseNotes(release.notes)
+        val message = buildString {
+            append(getString(R.string.update_available_body, release.tag, current))
+            if (notes.isNotBlank()) {
+                append("\n\n")
+                append(notes)
+            }
+        }
+        VantaDialog.info(
+            this,
+            "ic_sync",
+            getString(R.string.update_available_title),
+            message,
+            positiveLabel = getString(R.string.update_download),
+            onPositive = { startUpdateDownload(release) },
+            negativeLabel = getString(R.string.update_later),
+            onNegative = { prefs.skippedUpdateVersion = release.version }
+        )
+    }
+
+    private fun startUpdateDownload(release: ZenithRelease) {
+        val fileName = release.apkName ?: "LIGHT-Zenith-v${release.version}.apk"
+        if (release.apkUrl.isNullOrBlank()) {
+            VantaDialog.info(
+                this,
+                "ic_warn",
+                getString(R.string.update_failed_title),
+                getString(R.string.update_no_apk_body)
+            )
+            return
+        }
+        val target = UpdateChecker.downloadedApkFile(this, fileName)
+        if (target.exists() && prefs.updateDownloadVersion == release.version) {
+            prefs.updateDownloadFile = fileName
+            showUpdateReadyDialog()
+            return
+        }
+        val existingId = prefs.updateDownloadId
+        if (existingId > 0L) {
+            val status = downloadStatus(existingId)
+            if (status == DownloadManager.STATUS_RUNNING ||
+                status == DownloadManager.STATUS_PENDING ||
+                status == DownloadManager.STATUS_PAUSED
+            ) {
+                showNotification(
+                    "ic_sync",
+                    getString(R.string.update_downloading_title),
+                    getString(R.string.update_downloading_body, fileName),
+                    vantaColor(R.color.zenith_accent_purple_glow)
+                )
+                return
+            }
+        }
+        try {
+            if (target.exists()) target.delete()
+            val id = UpdateChecker.startDownload(this, release, fileName)
+            if (id <= 0L) throw IllegalStateException("download enqueue failed")
+            prefs.updateDownloadId = id
+            prefs.updateDownloadVersion = release.version
+            prefs.updateDownloadFile = fileName
+            prefs.updateReadyPending = false
+            showNotification(
+                "ic_sync",
+                getString(R.string.update_started_title),
+                getString(R.string.update_started_body, fileName),
+                vantaColor(R.color.zenith_accent_purple_glow)
+            )
+        } catch (t: Throwable) {
+            VantaDialog.info(
+                this,
+                "ic_warn",
+                getString(R.string.update_failed_title),
+                getString(R.string.update_download_failed_body)
+            )
+        }
+    }
+
+    private fun handleDownloadFinished(id: Long) {
+        val status = downloadStatus(id)
+        if (status == DownloadManager.STATUS_SUCCESSFUL) {
+            prefs.updateDownloadId = -1L
+            prefs.updateReadyPending = true
+            if (inForeground) showUpdateReadyDialog()
+        } else if (status == DownloadManager.STATUS_FAILED) {
+            prefs.updateDownloadId = -1L
+            prefs.updateReadyPending = false
+            showNotification(
+                "ic_warn",
+                getString(R.string.update_failed_title),
+                getString(R.string.update_download_failed_body),
+                vantaColor(R.color.zenith_status_offline)
+            )
+        }
+    }
+
+    private fun checkPendingUpdateDownload() {
+        val id = prefs.updateDownloadId
+        if (id <= 0L) return
+        val status = downloadStatus(id)
+        if (status == DownloadManager.STATUS_SUCCESSFUL || status == DownloadManager.STATUS_FAILED) {
+            handleDownloadFinished(id)
+        }
+    }
+
+    private fun showUpdateReadyDialog() {
+        if (!prefs.updateDownloadFile.isNotBlank()) {
+            prefs.updateReadyPending = false
+            return
+        }
+        prefs.updateReadyPending = false
+        VantaDialog.info(
+            this,
+            "ic_sync",
+            getString(R.string.update_ready_title),
+            getString(R.string.update_ready_body, prefs.updateDownloadFile),
+            positiveLabel = getString(R.string.update_install),
+            onPositive = { installUpdateApk() },
+            negativeLabel = getString(R.string.update_later),
+            onNegative = null
+        )
+    }
+
+    private fun installUpdateApk() {
+        val fileName = prefs.updateDownloadFile
+        if (fileName.isBlank()) return
+        val file = UpdateChecker.downloadedApkFile(this, fileName)
+        if (!file.exists()) {
+            VantaDialog.info(
+                this,
+                "ic_warn",
+                getString(R.string.update_failed_title),
+                getString(R.string.update_download_failed_body)
+            )
+            return
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
+            VantaDialog.info(
+                this,
+                "ic_shield",
+                getString(R.string.update_permission_title),
+                getString(R.string.update_permission_body),
+                positiveLabel = getString(R.string.update_open_settings),
+                onPositive = {
+                    installAfterPermission = true
+                    try {
+                        startActivity(
+                            Intent(
+                                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                Uri.parse("package:$packageName")
+                            )
+                        )
+                    } catch (t: Throwable) {
+                        installAfterPermission = false
+                        try {
+                            startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
+                        } catch (ignored: Throwable) {
+                        }
+                    }
+                },
+                negativeLabel = getString(R.string.update_later),
+                onNegative = null
+            )
+            return
+        }
+        try {
+            val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/vnd.android.package-archive")
+                clipData = android.content.ClipData.newRawUri("apk", uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+        } catch (t: Throwable) {
+            VantaDialog.info(
+                this,
+                "ic_warn",
+                getString(R.string.update_failed_title),
+                getString(R.string.update_download_failed_body)
+            )
+        }
+    }
+
     private fun showAboutDialog() {
         VantaDialog.info(
             this,
@@ -1608,6 +1918,16 @@ class MainActivity : AppCompatActivity() {
                 if (currentLang.tag == "system") getString(R.string.language_system) else currentLang.nativeName,
                 vantaColor(R.color.zenith_border)
             ) { showLanguageDialog() },
+            cardLp(14)
+        )
+
+        col.addView(
+            actionCard(
+                "ic_sync",
+                getString(R.string.update_title),
+                getString(R.string.update_subtitle, appVersion()),
+                vantaColor(R.color.zenith_accent_purple_glow)
+            ) { checkForUpdates(true) },
             cardLp(14)
         )
 
@@ -1725,9 +2045,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun appVersion(): String = try {
         val info = packageManager.getPackageInfo(packageName, 0)
-        info.versionName ?: "2.1.0"
+        info.versionName ?: "2.5.0"
     } catch (t: Throwable) {
-        "2.1.0"
+        "2.5.0"
     }
 
     private fun freeRamText(): String {

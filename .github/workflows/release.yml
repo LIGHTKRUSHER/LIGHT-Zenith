@@ -93,6 +93,8 @@ jobs:
             - Custom launcher icon from the supplied artwork (adaptive icon + round icon).
             - Developer photo (`Dev.png`) added to the About and Developer Profile dialogs, and to the bilingual README.
             - Developer Profile pinned to the top of Settings, with clickable Telegram community, Magisk Modules, and GitHub links.
+            - Automatic update check against GitHub Releases on launch, plus **Check for updates** in Settings with release notes.
+            - In-app APK updates downloaded directly via the system DownloadManager with browser-style progress/completion notification, followed by an install prompt (no browser redirect).
             - README now available in English and Indonesian.
             - Plugin Manager, Modules, Scripts, Brevent, Labs, and other upcoming tools remain info-only placeholders for now (marked **Info only**).
             - 194 features across 9 groups, 24 tools, and 9 languages.

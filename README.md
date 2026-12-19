@@ -1,4 +1,4 @@
-# LIGHT-Zenith — VANTA Edition (v2.4.0)
+# LIGHT-Zenith — VANTA Edition (v2.5.0)
 
 > **Non-root optimization, HUD & tools dashboard** for the LIGHT ecosystem. Dark neon-purple **VANTA** UI, 194 features across 9 groups, 24 tools, and **9 languages** with a **Shizuku** bridge.
 
@@ -36,6 +36,7 @@ Inspired by a dark neon-purple dashboard:
 - **Custom launcher icon:** artwork from `ICON LIGHT KRUSHER/ini iconnya.png` became the adaptive VANTA launcher icon (`mipmap-mdpi`–`xxxhdpi`, foreground + round); a 512px preview is saved as `icon.png` in the repo root.
 - **Developer photo:** `Dev.png` is shown in the app's **About** and **Developer Profile** dialogs (`res/drawable-nodpi/dev_photo.jpg`) and in this README.
 - **Developer Profile at the top of Settings:** pinned as the first card in **Settings**, with clickable links to the [Telegram community group](https://t.me/lightkrushercommunity), [Magisk Modules author page](https://www.magiskmodule.com/author/lightkrusher), and [GitHub profile](https://github.com/LIGHTKRUSHER).
+- **In-app updates:** auto-checks GitHub Releases on launch and adds **Check for updates** in Settings. Shows release notes, downloads the APK directly through the Android DownloadManager (browser-style progress/completion notification, no browser redirect), and prompts to install.
 - RTL (Arabic) support and edge-to-edge insets.
 
 ### Languages (9 + System)
@@ -56,14 +57,14 @@ English, Bahasa Indonesia, Português, Español, Русский, 中文, Tiếng
 - **Minimal APK size (~3.6 MB):** 100% Kotlin + vector XML resources, no heavy native libraries or large image assets. All code lives in `classes.dex` (~6 MB before compression) and the catalog in `assets/catalog.json`; the small size is normal ZIP compression, not missing features (plus a small developer photo asset).
 
 ### Download & Release
-- **Signed APK:** [GitHub Releases](https://github.com/LIGHTKRUSHER/LIGHT-Zenith/releases). Release assets use versioned names, e.g. `LIGHT-Zenith-v2.4.0.apk` (not `app-release.apk`), with size and SHA-256 included in the release notes.
-- **Debug build:** `./gradlew assembleDebug` (requires JDK 17 + Android SDK 35). CI uploads the artifact `LIGHT-Zenith-v2.4.0-debug.apk`.
+- **Signed APK:** [GitHub Releases](https://github.com/LIGHTKRUSHER/LIGHT-Zenith/releases). Release assets use versioned names, e.g. `LIGHT-Zenith-v2.5.0.apk` (not `app-release.apk`), with size and SHA-256 included in the release notes.
+- **Debug build:** `./gradlew assembleDebug` (requires JDK 17 + Android SDK 35). CI uploads the artifact `LIGHT-Zenith-v2.5.0-debug.apk`.
 - **Signed release:** automated via `.github/workflows/release.yml` when a `v*` tag is pushed (APK rename + `apksigner` verification + checksum).
 
 ### Project Structure
-- `app/src/main/java/com/lightkrusher/zenith/` — `MainActivity`, `Catalog`, `Prefs`, `Ui`, `Widgets`, `Icons`, `VantaDialog`, `LocaleHelper`, `Shell`/`Engine`, `HudService`, `TouchTestActivity`, `TuningActivity`.
+- `app/src/main/java/com/lightkrusher/zenith/` — `MainActivity`, `Catalog`, `Prefs`, `Ui`, `Widgets`, `Icons`, `VantaDialog`, `LocaleHelper`, `Shell`/`Engine`, `HudService`, `TouchTestActivity`, `TuningActivity`, `UpdateChecker`.
 - `app/src/main/assets/catalog.json` — 194 features + 24 tools + 9 groups in 9 languages.
-- `app/src/main/res/values*/` — 9-language strings (128 keys per locale), VANTA color palette & themes.
+- `app/src/main/res/values*/` — 9-language strings (152 keys per locale), VANTA color palette & themes.
 - `app/src/main/res/mipmap-*/` — custom adaptive launcher icons; `app/src/main/res/drawable-nodpi/dev_photo.jpg` — developer photo.
 - `icon.png`, `Dev.png` — launcher icon preview and developer photo for documentation.
 - `modules/` — module configuration templates.
@@ -99,6 +100,7 @@ Terinspirasi dari dashboard neon purple dark mode:
 - **Ikon aplikasi kustom:** artwork dari `ICON LIGHT KRUSHER/ini iconnya.png` dijadikan adaptive icon VANTA (mipmap mdpi–xxxhdpi, foreground + round) dan disimpan juga sebagai `icon.png` (512 px) di root repo.
 - **Foto Developer:** `Dev.png` ditampilkan di dialog **Tentang** dan **Profil Pengembang** (`res/drawable-nodpi/dev_photo.jpg`) serta di README ini.
 - **Profil Pengembang di atas Pengaturan:** ditempatkan sebagai kartu pertama di **Pengaturan**, dengan tautan yang bisa diklik ke [grup Telegram](https://t.me/lightkrushercommunity), [halaman Magisk Modules](https://www.magiskmodule.com/author/lightkrusher), dan [profil GitHub](https://github.com/LIGHTKRUSHER).
+- **Update di dalam aplikasi:** otomatis cek GitHub Releases saat buka aplikasi dan menambah tombol **Periksa pembaruan** di Pengaturan. Menampilkan catatan rilis, mengunduh APK langsung lewat DownloadManager Android (notifikasi progres/selesai di bar notifikasi seperti unduhan browser, tanpa diarahkan ke browser), lalu minta pasang update.
 - Layout mendukung RTL (Arab) dan edge-to-edge insets.
 
 ### Bahasa (9 + System)
@@ -119,14 +121,14 @@ English, Bahasa Indonesia, Português, Español, Русский, 中文, Tiếng
 - **Ukuran APK ringkas (~3.6 MB):** 100% Kotlin + resource vektor XML, tanpa library native berat atau aset gambar besar. Semua kode ada di `classes.dex` (~6 MB sebelum kompresi) dan katalog di `assets/catalog.json`; ukuran kecil adalah hasil kompresi ZIP normal, bukan fitur yang hilang (ditambah aset foto developer yang kecil).
 
 ### Download & Release
-- **Signed APK:** [GitHub Releases](https://github.com/LIGHTKRUSHER/LIGHT-Zenith/releases). Asset release memakai nama berversi, misalnya `LIGHT-Zenith-v2.4.0.apk` (bukan `app-release.apk`), lengkap dengan ukuran dan SHA-256 di catatan release.
-- **Debug build:** `./gradlew assembleDebug` (butuh JDK 17 + Android SDK 35). Workflow CI mengunggah artifact `LIGHT-Zenith-v2.4.0-debug.apk`.
+- **Signed APK:** [GitHub Releases](https://github.com/LIGHTKRUSHER/LIGHT-Zenith/releases). Asset release memakai nama berversi, misalnya `LIGHT-Zenith-v2.5.0.apk` (bukan `app-release.apk`), lengkap dengan ukuran dan SHA-256 di catatan release.
+- **Debug build:** `./gradlew assembleDebug` (butuh JDK 17 + Android SDK 35). Workflow CI mengunggah artifact `LIGHT-Zenith-v2.5.0-debug.apk`.
 - **Release bertanda tangan:** otomatis lewat `.github/workflows/release.yml` saat tag `v*` di-push (rename APK + verifikasi `apksigner` + checksum).
 
 ### Struktur
-- `app/src/main/java/com/lightkrusher/zenith/` — `MainActivity`, `Catalog`, `Prefs`, `Ui`, `Widgets`, `Icons`, `VantaDialog`, `LocaleHelper`, `Shell`/`Engine`, `HudService`, `TouchTestActivity`, `TuningActivity`.
+- `app/src/main/java/com/lightkrusher/zenith/` — `MainActivity`, `Catalog`, `Prefs`, `Ui`, `Widgets`, `Icons`, `VantaDialog`, `LocaleHelper`, `Shell`/`Engine`, `HudService`, `TouchTestActivity`, `TuningActivity`, `UpdateChecker`.
 - `app/src/main/assets/catalog.json` — katalog 194 fitur + 24 tools + 9 grup dalam 9 bahasa.
-- `app/src/main/res/values*/` — string 9 bahasa (128 key per locale), palet warna & tema VANTA.
+- `app/src/main/res/values*/` — string 9 bahasa (152 key per locale), palet warna & tema VANTA.
 - `app/src/main/res/mipmap-*/` — ikon aplikasi adaptive kustom; `app/src/main/res/drawable-nodpi/dev_photo.jpg` — foto developer.
 - `icon.png`, `Dev.png` — preview ikon aplikasi dan foto developer untuk dokumentasi.
 - `modules/` — template konfigurasi modul.

@@ -11,8 +11,8 @@ android {
         applicationId = "com.lightkrusher.zenith"
         minSdk = 24
         targetSdk = 35
-        versionCode = 7
-        versionName = "2.4.0"
+        versionCode = 8
+        versionName = "2.5.0"
     }
 
     val releaseKeystoreFile = project.findProperty("RELEASE_KEYSTORE")
