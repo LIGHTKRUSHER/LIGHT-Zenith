@@ -109,6 +109,18 @@ jobs:
             - 194 features across 9 groups, 24 tools, and 9 languages.
             - Vector icons and Shizuku bridge for applying settings without root.
 
+      - name: Publish Release to Telegram Group
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
+          GH_TOKEN: ${{ github.token }}
+          APP_NAME: LIGHT-Zenith
+          RELEASE_TAG: ${{ github.ref_name }}
+          REPO_SLUG: ${{ github.repository }}
+          APK_PATH: ${{ steps.pkg.outputs.apk }}
+        run: python3 .github/scripts/telegram_release.py
+
       - name: Send FCM update notification
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
