@@ -80,6 +80,17 @@ jobs:
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
           echo "Upload: $OUT ($SIZE, $BYTES bytes, sha256 $SHA)"
 
+      - name: Check if release already exists
+        id: release_check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ github.ref_name }}" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create Release & Upload APK
         uses: softprops/action-gh-release@v2
         with:
@@ -110,6 +121,7 @@ jobs:
             - Vector icons and Shizuku bridge for applying settings without root.
 
       - name: Publish Release to Telegram Group
+        if: vars.TELEGRAM_AUTO == '1' && steps.release_check.outputs.exists != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
